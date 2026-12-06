@@ -1,6 +1,5 @@
 package electionguard.ballot
 
-import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.unwrap
 import electionguard.core.*
 import electionguard.json2.import
@@ -82,7 +81,7 @@ class ContestDataEncryptTest {
         starting = getSystemTimeInMillis()
 
         val contestDataResult = target.decryptWithNonceToContestData(keypair.publicKey, extendedBaseHash, "contestId", 42, ballotNonce)
-        assertTrue( contestDataResult is Ok)
+        assertTrue(contestDataResult.isOk)
         val contestDataRoundtrip = contestDataResult.unwrap()
 
         took = getSystemTimeInMillis() - starting

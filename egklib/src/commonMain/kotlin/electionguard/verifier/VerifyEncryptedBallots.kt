@@ -1,7 +1,7 @@
 package electionguard.verifier
 
-import com.github.michaelbull.result.Err
 import com.github.michaelbull.result.unwrap
+import com.github.michaelbull.result.unwrapError
 import electionguard.ballot.ElectionConfig
 import electionguard.ballot.EncryptedBallot
 import electionguard.ballot.EncryptedBallotChain
@@ -135,8 +135,8 @@ class VerifyEncryptedBallots(
             this.extendedBaseHash,
             manifest.contestLimit(contest.contestId)
         )
-        if (cvalid is Err) {
-            errs.add("    6. ChaumPedersenProof validation error = ${cvalid.error} ")
+        if (cvalid.isErr) {
+            errs.add("    6. ChaumPedersenProof validation error = ${cvalid.unwrapError()} ")
         }
 
         // χl = H(HE ; 0x23, l, K, α1 , β1 , α2 , β2 . . . , αm , βm ) 7.A
@@ -168,8 +168,8 @@ class VerifyEncryptedBallots(
             this.extendedBaseHash,
             optionLimit,
         )
-        if (svalid is Err) {
-            errs.add("    5. ChaumPedersenProof validation error = ${svalid.error} ")
+        if (svalid.isErr) {
+            errs.add("    5. ChaumPedersenProof validation error = ${svalid.unwrapError()} ")
         }
     }
 
@@ -181,7 +181,7 @@ class VerifyEncryptedBallots(
         consumer.encryptingDevices().forEach { device ->
             // println("verifyConfirmationChain device=$device")
             val ballotChainResult = consumer.readEncryptedBallotChain(device)
-            if (ballotChainResult is Err) {
+            if (ballotChainResult.isErr) {
                 errs.add(ballotChainResult.toString())
             } else {
                 val ballotChain: EncryptedBallotChain = ballotChainResult.unwrap()

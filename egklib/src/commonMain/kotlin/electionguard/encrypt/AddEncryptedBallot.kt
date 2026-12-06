@@ -59,7 +59,7 @@ class AddEncryptedBallot(
     init {
         val consumer = makeConsumer(group, outputDir, isJson)
         val chainResult = consumer.readEncryptedBallotChain(deviceName)
-        if (chainResult is Ok) {
+        if (chainResult.isOk) {
             // this is a restart on an existing chain
             val chain: EncryptedBallotChain = chainResult.unwrap()
             require(configChaining == chain.chaining) { "mismatched chaining config=$configChaining ouputDir=${chain.chaining}" }
@@ -157,7 +157,7 @@ class AddEncryptedBallot(
             sink.writeEncryptedBallot(eballot) // record the encrypted, challenged ballot
             with(decryptor) {
                 val dballotResult: Result<PlaintextBallot, String> = eballot.decrypt(cballot.ballotNonce)
-                if (dballotResult is Ok) {
+                if (dballotResult.isOk) {
                     return Ok(dballotResult.unwrap())
                 } else {
                     return Err("Decryption error ballot ccode=$ccode")

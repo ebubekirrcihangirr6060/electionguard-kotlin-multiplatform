@@ -28,7 +28,7 @@ data class PublicKeys(
         val checkProofs: MutableList<Result<Boolean, String>> = mutableListOf()
         for ((idx, proof) in this.coefficientProofs.withIndex()) {
             val result = proof.validate(guardianXCoordinate, idx)
-            if (result is Err) {
+            if (result.isErr) {
                 checkProofs.add(
                     Err("  Guardian $guardianId has invalid proof for coefficient $idx " + result.unwrapError()))
             }

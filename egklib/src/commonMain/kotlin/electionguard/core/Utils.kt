@@ -7,6 +7,7 @@ import kotlinx.datetime.toLocalDateTime
 import com.github.michaelbull.result.Err
 import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.Result
+import com.github.michaelbull.result.unwrapError
 
 /**
  * Throughout our bignum arithmetic, every operation needs to check that its operands are compatible
@@ -133,7 +134,7 @@ fun getSystemDate(): String {
 inline fun <T> List<Result<T, String>>.mergeWithOkay(
     errHeaderProvider: () -> String = { "" },
     okProvider: () -> T) : Result<T, String> {
-    val errors =  filterIsInstance<Err<String>>()
+    val errors = filter { it.isErr }
 
     return if (errors.isEmpty()) {
         Ok(okProvider())
@@ -145,7 +146,7 @@ inline fun <T> List<Result<T, String>>.mergeWithOkay(
             else
                 ""
         Err(errHeaderWithNewline +
-                errors.joinToString("\n ") { it.error })
+                errors.joinToString("\n ") { it.unwrapError() })
     }
 }
 

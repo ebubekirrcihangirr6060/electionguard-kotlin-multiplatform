@@ -1,6 +1,5 @@
 package electionguard.decrypt
 
-import com.github.michaelbull.result.Err
 import com.github.michaelbull.result.unwrap
 import electionguard.ballot.EncryptedTally
 import electionguard.ballot.DecryptedTallyOrBallot
@@ -79,7 +78,7 @@ internal class TallyDecryptor(
                     contestId,
                     contestDataDecryptions.beta!!
                 )
-            if (contestData is Err) {
+            if (contestData.isErr) {
                 return null
             }
 

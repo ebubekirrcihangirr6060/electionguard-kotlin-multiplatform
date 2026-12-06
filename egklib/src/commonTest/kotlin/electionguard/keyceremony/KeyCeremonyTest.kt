@@ -1,8 +1,7 @@
 package electionguard.keyceremony
 
-import com.github.michaelbull.result.Err
-import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.getError
+import com.github.michaelbull.result.unwrap
 import electionguard.ballot.*
 import electionguard.core.*
 import kotlin.test.Test
@@ -23,8 +22,8 @@ class KeyCeremonyTest {
         val trustees = listOf(trustee1, trustee2, trustee3)
 
         val result = keyCeremonyExchange(trustees)
-        assertTrue(result is Ok, result.getError())
-        val kc = result.value
+        assertTrue(result.isOk, result.getError())
+        val kc = result.unwrap()
         assertEquals(3, kc.publicKeys.size)
         // note sorting
         val keys: List<ElementModP> = trustees.map {it.guardianPublicKey() }
@@ -76,7 +75,7 @@ class KeyCeremonyTest {
 
         val result = keyCeremonyExchange(trustees)
         println("result = ${result.getError()}")
-        assertTrue(result is Err, result.getError())
+        assertTrue(result.isErr, result.getError())
         assertTrue(result.toString().contains("keyCeremonyExchange trustees have different quorums"))
     }
 
@@ -90,7 +89,7 @@ class KeyCeremonyTest {
 
         val result = keyCeremonyExchange(trustees)
         println("result = ${result.getError()}")
-        assertTrue(result is Err, result.getError())
+        assertTrue(result.isErr, result.getError())
         assertTrue(result.toString().contains("keyCeremonyExchange trustees have non-unique ids"))
     }
 
@@ -104,7 +103,7 @@ class KeyCeremonyTest {
 
         val result = keyCeremonyExchange(trustees)
         println("result = ${result.getError()}")
-        assertTrue(result is Err, result.getError())
+        assertTrue(result.isErr, result.getError())
         assertTrue(result.toString().contains("keyCeremonyExchange trustees have non-unique xcoordinates"))
     }
 }

@@ -1,7 +1,5 @@
 package electionguard.preencrypt
 
-import com.github.michaelbull.result.Err
-import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.unwrap
 import electionguard.ballot.ElectionConfig
 import electionguard.ballot.Manifest
@@ -257,10 +255,10 @@ internal fun runComplete(
     // decrypt with nonce
     val decryptionWithPrimaryNonce = DecryptPreencryptWithNonce(group, manifest, ElGamalPublicKey(publicKey), qbar, ::sigma)
     val decryptedBallotResult = with(decryptionWithPrimaryNonce) { fullEncryptedBallot.decrypt(primaryNonce) }
-    if (decryptedBallotResult is Err) {
+    if (decryptedBallotResult.isErr) {
         println("decryptedBallotResult $decryptedBallotResult")
     }
-    assertTrue(decryptedBallotResult is Ok)
+    assertTrue(decryptedBallotResult.isOk)
     val decryptedBallot = decryptedBallotResult.unwrap()
 
     if (show) {

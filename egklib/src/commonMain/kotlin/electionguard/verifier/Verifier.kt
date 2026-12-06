@@ -113,7 +113,7 @@ class Verifier(val record: ElectionRecord, val nthreads: Int = 11) {
             println(spoiledErrs)
         }
 
-        val allOk = (parametersOk is Ok) && (guardiansOk is Ok) && (publicKeyOk is Ok) && (baseHashOk is Ok) &&
+        val allOk = parametersOk.isOk && guardiansOk.isOk && publicKeyOk.isOk && baseHashOk.isOk &&
                 ballotsOk && chainOk && tallyOk && tdOk && spoiledOk
         println("verify allOK = $allOk\n")
         return allOk
@@ -162,7 +162,7 @@ class Verifier(val record: ElectionRecord, val nthreads: Int = 11) {
         for (guardian in this.record.guardians()) {
             guardian.coefficientProofs.forEachIndexed { index, proof ->
                 val result = proof.validate(guardian.xCoordinate, index)
-                if (result is Err) {
+                if (result.isErr) {
                     checkProofs.add(Err("  2. Guardian ${guardian.guardianId} has invalid proof for coefficient $index " +
                         result.unwrapError()
                     ))

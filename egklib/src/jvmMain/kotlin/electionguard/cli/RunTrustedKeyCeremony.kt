@@ -4,6 +4,7 @@ import com.github.michaelbull.result.Err
 import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.Result
 import com.github.michaelbull.result.unwrap
+import com.github.michaelbull.result.unwrapError
 import electionguard.ballot.ElectionConfig
 import electionguard.core.GroupContext
 import electionguard.core.getSystemTimeInMillis
@@ -58,8 +59,8 @@ class RunTrustedKeyCeremony {
             val group = productionGroup()
             val consumerIn = makeConsumer(group, inputDir)
             val configResult = consumerIn.readElectionConfig()
-            if (configResult is Err) {
-                println("readElectionConfig error ${configResult.error}")
+            if (configResult.isErr) {
+                println("readElectionConfig error ${configResult.unwrapError()}")
                 return
             }
             val config = configResult.unwrap()
@@ -75,7 +76,7 @@ class RunTrustedKeyCeremony {
                     createdBy
                 )
                 println("runKeyCeremony result = $result")
-                require(result is Ok)
+                require(result.isOk)
             } catch (t: Throwable) {
                 logger.error{"Exception= ${t.message} ${t.stackTraceToString()}"}
             }
@@ -99,8 +100,8 @@ class RunTrustedKeyCeremony {
             }
 
             val exchangeResult = keyCeremonyExchange(trustees)
-            if (exchangeResult is Err) {
-                return exchangeResult
+            if (exchangeResult.isErr) {
+                return Err(exchangeResult.unwrapError())
             }
             val keyCeremonyResults = exchangeResult.unwrap()
             val electionInitialized = keyCeremonyResults.makeElectionInitialized(

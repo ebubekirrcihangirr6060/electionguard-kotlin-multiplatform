@@ -1,6 +1,5 @@
 package electionguard.workflow
 
-import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.unwrap
 import electionguard.ballot.*
 import electionguard.core.*
@@ -76,7 +75,7 @@ class ContestDataTest {
             )
             assertNotNull(baRT)
             val contestDataResult = baRT.decodeToContestData()
-            assertTrue(contestDataResult is Ok)
+            assertTrue(contestDataResult.isOk)
             val contestDataRoundtrip = contestDataResult.unwrap()
 
             if (idx < ballot.contests.size) {

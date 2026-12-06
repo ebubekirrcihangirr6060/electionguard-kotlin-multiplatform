@@ -1,6 +1,5 @@
 package electionguard.json2
 
-import com.github.michaelbull.result.Ok
 import electionguard.core.elGamalKeypairs
 import electionguard.core.elementsModQ
 import electionguard.core.productionGroup
@@ -26,7 +25,7 @@ class SchnorrProofTest {
                 Arb.int(min = 1, max = 10),
             ) { kp, nonce, i, j ->
                 val goodProof = kp.schnorrProof(i, j, nonce)
-                assertTrue(goodProof.validate(i, j) is Ok)
+                assertTrue(goodProof.validate(i, j).isOk)
 
                 assertEquals(goodProof, goodProof.publishJson().import(group))
                 assertEquals(goodProof, jsonRoundTrip(goodProof.publishJson()).import(group))

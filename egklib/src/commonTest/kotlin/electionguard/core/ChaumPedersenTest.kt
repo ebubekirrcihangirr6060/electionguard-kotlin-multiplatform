@@ -1,7 +1,6 @@
 package electionguard.core
 
-import com.github.michaelbull.result.Err
-import com.github.michaelbull.result.Ok
+import com.github.michaelbull.result.unwrapError
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.int
 import io.kotest.property.checkAll
@@ -33,10 +32,10 @@ class ChaumPedersenTest {
                     extendedBaseHash
                 )
             println(goodProof.verify(message0, keypair.publicKey, extendedBaseHash, 1))
-            assertTrue(goodProof.verify(message0, keypair.publicKey, extendedBaseHash, 1) is Ok)
+            assertTrue(goodProof.verify(message0, keypair.publicKey, extendedBaseHash, 1).isOk)
 
             println(goodProof.verify(message0, keypair.publicKey, extendedBaseHash2, 1)) // extendedBaseHash doesnt match
-            assertFalse(goodProof.verify(message0, keypair.publicKey, extendedBaseHash2, 1) is Ok)
+            assertFalse(goodProof.verify(message0, keypair.publicKey, extendedBaseHash2, 1).isOk)
 
             val badProof1 =
                 message0.makeChaumPedersen(
@@ -47,7 +46,7 @@ class ChaumPedersenTest {
                     extendedBaseHash
                 )
             println(badProof1.verify(message0, keypair.publicKey, extendedBaseHash, 1))
-            assertFalse(badProof1.verify(message0, keypair.publicKey, extendedBaseHash, 1) is Ok)
+            assertFalse(badProof1.verify(message0, keypair.publicKey, extendedBaseHash, 1).isOk)
 
             val badProof2 =
                 message1.makeChaumPedersen(
@@ -58,7 +57,7 @@ class ChaumPedersenTest {
                     extendedBaseHash
                 )
             println(badProof2.verify(message0, keypair.publicKey, extendedBaseHash, 1)) // vote doesnt match
-            assertFalse(badProof2.verify(message0, keypair.publicKey, extendedBaseHash, 1) is Ok)
+            assertFalse(badProof2.verify(message0, keypair.publicKey, extendedBaseHash, 1).isOk)
 
             // validating equivalent but different message (same nonce)
             val differentMessage = 0.encrypt(keypair, nonce)
@@ -71,7 +70,7 @@ class ChaumPedersenTest {
                     extendedBaseHash
                 )
             println(badProof3.verify(message0, keypair.publicKey, extendedBaseHash, 1)) // new
-            assertTrue(badProof3.verify(message0, keypair.publicKey, extendedBaseHash, 1) is Ok)
+            assertTrue(badProof3.verify(message0, keypair.publicKey, extendedBaseHash, 1).isOk)
         }
     }
 
@@ -105,7 +104,7 @@ class ChaumPedersenTest {
                         keypair.publicKey,
                         UInt256.ONE,
                         limit = constant
-                    )  is Ok,
+                    ).isOk,
                     "first proof is valid"
                 )
                 assertFalse(
@@ -114,11 +113,11 @@ class ChaumPedersenTest {
                         keypair.publicKey,
                         UInt256.ONE,
                         limit = constant + 1
-                    ) is Ok,
+                    ).isOk,
                     "modified constant invalidates proof"
                 )
                 assertFalse(
-                    proof.verify(badMessage, keypair.publicKey, UInt256.ONE, 1) is Ok,
+                    proof.verify(badMessage, keypair.publicKey, UInt256.ONE, 1).isOk,
                     "modified message invalidates proof"
                 )
 
@@ -131,7 +130,7 @@ class ChaumPedersenTest {
                         extendedBaseHash = UInt256.ONE
                     )
                 assertFalse(
-                    badProof.verify(badMessage, keypair.publicKey, UInt256.ONE, 1) is Ok,
+                    badProof.verify(badMessage, keypair.publicKey, UInt256.ONE, 1).isOk,
                     "modified proof with consistent message is invalid"
                 )
 
@@ -144,7 +143,7 @@ class ChaumPedersenTest {
                         extendedBaseHash = UInt256.ONE
                     )
                 assertFalse(
-                    badProof2.verify(message, keypair.publicKey, UInt256.ONE, 1) is Ok,
+                    badProof2.verify(message, keypair.publicKey, UInt256.ONE, 1).isOk,
                     "modified proof with inconsistent message is invalid"
                 )
 
@@ -217,26 +216,26 @@ class ChaumPedersenTest {
                     hashHeader
                 )
 
-            assertTrue(goodProof0.verify(message0, keypair.publicKey, hashHeader, 1) is Ok)
-            assertTrue(goodProof1.verify(message1, keypair.publicKey, hashHeader, 1) is Ok)
+            assertTrue(goodProof0.verify(message0, keypair.publicKey, hashHeader, 1).isOk)
+            assertTrue(goodProof1.verify(message1, keypair.publicKey, hashHeader, 1).isOk)
 
-            assertFalse(goodProof0.verify(message1, keypair.publicKey, hashHeader, 1) is Ok)
-            assertFalse(goodProof0.verify(message1, keypair.publicKey, hashHeader, 1) is Ok)
+            assertFalse(goodProof0.verify(message1, keypair.publicKey, hashHeader, 1).isOk)
+            assertFalse(goodProof0.verify(message1, keypair.publicKey, hashHeader, 1).isOk)
 
-            assertFalse(goodProof1.verify(message0, keypair.publicKey, badHashHeader, 1) is Ok)
-            assertFalse(goodProof1.verify(message0, keypair.publicKey, badHashHeader, 1) is Ok)
+            assertFalse(goodProof1.verify(message0, keypair.publicKey, badHashHeader, 1).isOk)
+            assertFalse(goodProof1.verify(message0, keypair.publicKey, badHashHeader, 1).isOk)
 
-            assertFalse(badProof0.verify(message0, keypair.publicKey, hashHeader, 1) is Ok)
-            assertFalse(badProof0.verify(message1, keypair.publicKey, hashHeader, 1) is Ok)
+            assertFalse(badProof0.verify(message0, keypair.publicKey, hashHeader, 1).isOk)
+            assertFalse(badProof0.verify(message1, keypair.publicKey, hashHeader, 1).isOk)
 
-            assertFalse(badProof1.verify(message0, keypair.publicKey, hashHeader, 1) is Ok)
-            assertFalse(badProof1.verify(message1, keypair.publicKey, hashHeader, 1) is Ok)
+            assertFalse(badProof1.verify(message0, keypair.publicKey, hashHeader, 1).isOk)
+            assertFalse(badProof1.verify(message1, keypair.publicKey, hashHeader, 1).isOk)
 
-            assertFalse(badProof2.verify(message0, keypair.publicKey, hashHeader, 1) is Ok)
-            assertFalse(badProof2.verify(message1, keypair.publicKey, hashHeader, 1) is Ok)
+            assertFalse(badProof2.verify(message0, keypair.publicKey, hashHeader, 1).isOk)
+            assertFalse(badProof2.verify(message1, keypair.publicKey, hashHeader, 1).isOk)
 
-            assertFalse(badProof3.verify(message1, keypair.publicKey, hashHeader, 1) is Ok)
-            assertFalse(badProof3.verify(message0, keypair.publicKey, hashHeader, 1) is Ok)
+            assertFalse(badProof3.verify(message1, keypair.publicKey, hashHeader, 1).isOk)
+            assertFalse(badProof3.verify(message0, keypair.publicKey, hashHeader, 1).isOk)
         }
     }
 
@@ -260,13 +259,13 @@ class ChaumPedersenTest {
                         hashHeader
                     )
 
-                assertTrue(proof.verify(ciphertext, keypair.publicKey, hashHeader, 1) is Ok)
+                assertTrue(proof.verify(ciphertext, keypair.publicKey, hashHeader, 1).isOk)
 
                 // now, swap the proofs around and verify it fails
                 val mutated = listOf(proof.proofs[1], proof.proofs[0], proof.proofs[1])
                 val badProof = proof.copy(proofs = mutated)
 
-                assertFalse(badProof.verify(ciphertext, keypair.publicKey, hashHeader, 1) is Ok)
+                assertFalse(badProof.verify(ciphertext, keypair.publicKey, hashHeader, 1).isOk)
             }
         }
     }
@@ -304,7 +303,7 @@ class ChaumPedersenTest {
                     publicKey = publicKey,
                     extendedBaseHash = hashHeader,
                     limit = constant
-                ) is Ok,
+                ).isOk,
                 "proof not valid"
             )
         }
@@ -346,7 +345,7 @@ class ChaumPedersenTest {
                     publicKey = publicKey,
                     extendedBaseHash = hashHeader,
                     limit = constant
-                ) is Ok,
+                ).isOk,
                 "proof not valid"
             )
         }
@@ -372,19 +371,19 @@ class ChaumPedersenTest {
         val rangeProof22 = ciphertext2.makeChaumPedersen(2, 2, nonce, publicKey, qbar)
         val valid22 = rangeProof22.verify(ciphertext2, publicKey, qbar, 2)
 
-        if (valid01 is Err) {
+        if (valid01.isErr) {
             println("Error in valid01: $valid01")
         }
 
-        if (valid02 is Err) {
+        if (valid02.isErr) {
             println("Error in valid02: $valid02")
         }
 
-        if (valid22 is Err) {
+        if (valid22.isErr) {
             println("Error in valid02: $valid22")
         }
 
-        assertTrue(valid01 is Ok && valid02 is Ok && valid22 is Ok)
+        assertTrue(valid01.isOk && valid02.isOk && valid22.isOk)
     }
 
     @Test
@@ -411,7 +410,7 @@ class ChaumPedersenTest {
                 )
 
                 val proofValidation = proof.verify(ciphertext, keypair.publicKey, qbar, rangeLimit)
-                assertTrue(proofValidation is Ok)
+                assertTrue(proofValidation.isOk)
             }
         }
     }
@@ -442,8 +441,8 @@ class ChaumPedersenTest {
                 )
 
                 val proofValidation = proof.verify(ciphertext, keypair.publicKey, qbar, p0)
-                assertTrue(proofValidation is Err)
-                println("testBadRangeProofs $p0, $p1 = ${proofValidation.error}")
+                assertTrue(proofValidation.isErr)
+                println("testBadRangeProofs $p0, $p1 = ${proofValidation.unwrapError()}")
             }
         }
     }

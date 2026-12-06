@@ -1,8 +1,8 @@
 package electionguard.keyceremony
 
-import com.github.michaelbull.result.Err
 import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.unwrap
+import com.github.michaelbull.result.unwrapError
 import electionguard.core.*
 import io.mockk.every
 import io.mockk.spyk
@@ -23,7 +23,7 @@ class KeyCeremonyMockTest {
         val trustees = listOf(trustee1, trustee2, spy3)
 
         val result = keyCeremonyExchange(trustees)
-        assertTrue(result is Ok)
+        assertTrue(result.isOk)
     }
 
     @Test
@@ -35,14 +35,14 @@ class KeyCeremonyMockTest {
         val spy3 = spyk(trustee3)
         every { spy3.encryptedKeyShareFor(trustee1.id()) } answers {
             val result1 = trustee3.encryptedKeyShareFor(trustee1.id())
-            assertTrue(result1 is Ok)
+            assertTrue(result1.isOk)
             val ss21 = result1.unwrap()
             Ok(EncryptedKeyShare(spy3.xCoordinate(), spy3.id(), trustee1.id(), ss21.encryptedCoordinate))
         }
         val trustees = listOf(trustee1, trustee2, spy3)
 
         val result = keyCeremonyExchange(trustees)
-        assertTrue(result is Ok)
+        assertTrue(result.isOk)
     }
 
     @Test
@@ -60,7 +60,7 @@ class KeyCeremonyMockTest {
         val trustees = listOf(trustee1, trustee2, spy3)
         val result = keyCeremonyExchange(trustees, true)
         println("result = $result")
-        assertTrue(result is Ok)
+        assertTrue(result.isOk)
     }
 
     @Test
@@ -78,8 +78,8 @@ class KeyCeremonyMockTest {
         val trustees = listOf(trustee1, trustee2, spy3)
         val result = keyCeremonyExchange(trustees, false)
         println("result = $result")
-        assertTrue(result is Err)
-        assertTrue(result.error.contains("Trustee 'id1' couldnt decrypt EncryptedKeyShare for missingGuardianId 'id3'"))
+        assertTrue(result.isErr)
+        assertTrue(result.unwrapError().contains("Trustee 'id1' couldnt decrypt EncryptedKeyShare for missingGuardianId 'id3'"))
     }
 
     @Test
@@ -101,9 +101,9 @@ class KeyCeremonyMockTest {
         val trustees = listOf(trustee1, trustee2, spy3)
         val result = keyCeremonyExchange(trustees, false)
         println("result = $result")
-        assertTrue(result is Err)
+        assertTrue(result.isErr)
         println(result)
-        assertTrue(result.error.contains("keyCeremonyExchange not complete"))
+        assertTrue(result.unwrapError().contains("keyCeremonyExchange not complete"))
     }
 
     @Test
@@ -125,9 +125,9 @@ class KeyCeremonyMockTest {
         val trustees = listOf(trustee1, trustee2, spy3)
         val result = keyCeremonyExchange(trustees, true)
         println("result = $result")
-        assertTrue(result is Err)
+        assertTrue(result.isErr)
         println(result)
-        assertTrue(result.error.contains("keyCeremonyExchange not complete"))
+        assertTrue(result.unwrapError().contains("keyCeremonyExchange not complete"))
     }
 
 }

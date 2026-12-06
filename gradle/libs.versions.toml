@@ -5,7 +5,7 @@ ktor-version = "3.6.2"
 xmlutil-version = "1.0.2.1"
 
 [libraries]
-bull-result = { module = "com.michael-bull.kotlin-result:kotlin-result", version = "1.1.18" }
+bull-result = { module = "com.michael-bull.kotlin-result:kotlin-result", version = "2.3.1" }
 kotlinx-cli = { module = "org.jetbrains.kotlinx:kotlinx-cli", version = "0.3.6" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines-version" }
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version = "0.5.0" }

@@ -1,6 +1,5 @@
 package electionguard.testvectors
 
-import com.github.michaelbull.result.Err
 import electionguard.ballot.*
 import electionguard.core.*
 import electionguard.decryptBallot.DecryptWithNonce
@@ -67,7 +66,7 @@ class DecryptWithNonceTestVector {
 
         val decryptionWithPrimaryNonce = DecryptWithNonce(group, ElGamalPublicKey(publicKey), extendedBaseHash)
         val decryptResult = with (decryptionWithPrimaryNonce) { encryptedBallot.decrypt(ciphertextBallot.ballotNonce) }
-        if (decryptResult is Err) {
+        if (decryptResult.isErr) {
             throw RuntimeException("encrypted ballot fails decryption = $decryptResult" )
         }
         val decryptedBallot: PlaintextBallot = decryptResult.component1()!!
@@ -105,7 +104,7 @@ class DecryptWithNonceTestVector {
         val decryptResult = with (decryptionWithPrimaryNonce) {
             encryptedBallot.decrypt(testVector.primary_nonce.import() ?: throw IllegalArgumentException("readDecryptBallotTestVector malformed primary_nonce"))
         }
-        if (decryptResult is Err) {
+        if (decryptResult.isErr) {
             throw RuntimeException("encrypted ballot fails decryption = $decryptResult" )
         }
         val decryptedBallot: PlaintextBallot = decryptResult.component1()!!

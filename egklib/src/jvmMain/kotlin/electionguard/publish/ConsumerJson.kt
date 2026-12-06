@@ -82,8 +82,8 @@ actual class ConsumerJson actual constructor(val topDir: String, val group: Grou
 
     actual override fun readElectionInitialized(): Result<ElectionInitialized, ErrorMessages> {
         val config : Result<ElectionConfig, ErrorMessages> = readElectionConfig()
-        if (config is Err) {
-            return Err(config.error)
+        if (config.isErr) {
+            return Err(config.unwrapError())
         }
         return readElectionInitialized(
             fileSystem.getPath(jsonPaths.electionInitializedPath()),
@@ -93,8 +93,8 @@ actual class ConsumerJson actual constructor(val topDir: String, val group: Grou
 
     actual override fun readTallyResult(): Result<TallyResult, ErrorMessages> {
         val init = readElectionInitialized()
-        if (init is Err) {
-            return Err(init.error)
+        if (init.isErr) {
+            return Err(init.unwrapError())
         }
         return readTallyResult(
             fileSystem.getPath(jsonPaths.encryptedTallyPath()),
@@ -104,8 +104,8 @@ actual class ConsumerJson actual constructor(val topDir: String, val group: Grou
 
     actual override fun readDecryptionResult(): Result<DecryptionResult, ErrorMessages> {
         val tally = readTallyResult()
-        if (tally is Err) {
-            return Err(tally.error)
+        if (tally.isErr) {
+            return Err(tally.unwrapError())
         }
 
         return readDecryptionResult(
@@ -175,7 +175,7 @@ actual class ConsumerJson actual constructor(val topDir: String, val group: Grou
             throw RuntimeException("ConsumerJson.iterateEncryptedBallots: $deviceDirPath doesnt exist")
         }
         val chainResult = readEncryptedBallotChain(device)
-        if (chainResult is Ok) {
+        if (chainResult.isOk) {
             val chain = chainResult.unwrap()
             return Iterable { EncryptedBallotDeviceIterator(device, chain.ballotIds.iterator(), filter) }
         }

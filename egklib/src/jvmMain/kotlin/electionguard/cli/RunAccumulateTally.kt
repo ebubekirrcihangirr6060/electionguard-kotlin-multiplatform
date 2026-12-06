@@ -1,7 +1,7 @@
 package electionguard.cli
 
-import com.github.michaelbull.result.Err
 import com.github.michaelbull.result.unwrap
+import com.github.michaelbull.result.unwrapError
 import electionguard.ballot.EncryptedTally
 import electionguard.ballot.TallyResult
 import electionguard.core.GroupContext
@@ -90,8 +90,8 @@ class RunAccumulateTally {
 
             val consumerIn = makeConsumer(group, inputDir)
             val initResult = consumerIn.readElectionInitialized()
-            if (initResult is Err) {
-                println("readElectionInitialized error ${initResult.error}")
+            if (initResult.isErr) {
+                println("readElectionInitialized error ${initResult.unwrapError()}")
                 return
             }
             val electionInit = initResult.unwrap()

@@ -1,6 +1,5 @@
 package electionguard.publish
 
-import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.unwrap
 import electionguard.ballot.*
 import electionguard.core.productionGroup
@@ -21,7 +20,7 @@ class ConsumerJsonRTest {
         val consumerIn = ConsumerJsonR(topdir, group)
 
         val configResult = consumerIn.readElectionConfig()
-        assertTrue(configResult is Ok)
+        assertTrue(configResult.isOk)
         println("${configResult.unwrap().show()}")
 
         val config : ElectionConfig = configResult.unwrap()
@@ -57,7 +56,7 @@ class ConsumerJsonRTest {
 
         val initResult = consumerIn.readElectionInitialized()
         println("${initResult}")
-        assertTrue(initResult is Ok)
+        assertTrue(initResult.isOk)
 
         val init = initResult.unwrap()
         val computed = electionExtendedHash(init.config.electionBaseHash, init.jointPublicKey)

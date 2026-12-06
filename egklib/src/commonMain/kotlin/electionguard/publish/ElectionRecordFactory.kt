@@ -1,7 +1,7 @@
 package electionguard.publish
 
-import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.Result
+import com.github.michaelbull.result.unwrap
 import com.github.michaelbull.result.unwrapError
 import electionguard.ballot.*
 import electionguard.core.ElementModP
@@ -28,8 +28,8 @@ fun readElectionRecord(consumer: Consumer) : ElectionRecord {
     var stage : ElectionRecord.Stage
 
     val readDecryptionResult : Result<DecryptionResult, ErrorMessages> = consumer.readDecryptionResult()
-    if (readDecryptionResult is Ok) {
-        decryptionResult = readDecryptionResult.value
+    if (readDecryptionResult.isOk) {
+        decryptionResult = readDecryptionResult.unwrap()
         tallyResult = decryptionResult.tallyResult
         init = tallyResult.electionInitialized
         config = init.config
@@ -41,8 +41,8 @@ fun readElectionRecord(consumer: Consumer) : ElectionRecord {
             throw RuntimeException(errs1.toString())
         }
         val readTallyResult = consumer.readTallyResult()
-        if (readTallyResult is Ok) {
-            tallyResult = readTallyResult.value
+        if (readTallyResult.isOk) {
+            tallyResult = readTallyResult.unwrap()
             init = tallyResult.electionInitialized
             config = init.config
             stage = ElectionRecord.Stage.TALLIED
@@ -53,8 +53,8 @@ fun readElectionRecord(consumer: Consumer) : ElectionRecord {
                 throw RuntimeException(errs2.toString())
             }
             val readInitResult = consumer.readElectionInitialized()
-            if (readInitResult is Ok) {
-                init = readInitResult.value
+            if (readInitResult.isOk) {
+                init = readInitResult.unwrap()
                 config = init.config
                 stage = ElectionRecord.Stage.INIT
             } else {
@@ -64,8 +64,8 @@ fun readElectionRecord(consumer: Consumer) : ElectionRecord {
                     throw RuntimeException(errs3.toString())
                 }
                 val readConfigResult = consumer.readElectionConfig()
-                if (readConfigResult is Ok) {
-                    config = readConfigResult.value
+                if (readConfigResult.isOk) {
+                    config = readConfigResult.unwrap()
                     stage = ElectionRecord.Stage.CONFIG
                 } else {
                     // Always has to be a config

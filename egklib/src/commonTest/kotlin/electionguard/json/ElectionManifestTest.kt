@@ -23,7 +23,7 @@ class ElectionManifestTest {
     @Test
     fun test() {
         val manifest = readElectionManifest("$topdir/public/election_manifest_pretty.json")
-        assertTrue(manifest is Ok)
+        assertTrue(manifest.isOk)
         println("ElectionManifest = ${manifest.unwrap()}")
     }
 

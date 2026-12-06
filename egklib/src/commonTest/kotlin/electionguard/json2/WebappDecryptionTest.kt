@@ -1,6 +1,5 @@
 package electionguard.json2
 
-import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.unwrap
 import electionguard.core.PowRadixOption
 import electionguard.core.ProductionMode
@@ -62,7 +61,7 @@ class WebappDecryptionTest {
                 val qList = List(nrequests) { elementsModP(group, minimum = 2).single() }
                 val org = DecryptRequest(qList)
                 val request = org.publishJson().import(group)
-                assertTrue(request is Ok)
+                assertTrue(request.isOk)
                 assertEquals(org, request.unwrap())
             }
         }
@@ -93,7 +92,7 @@ class WebappDecryptionTest {
                 }
                 val org = DecryptResponse(partials)
                 val response = org.publishJson().import(group)
-                assertTrue(response is Ok)
+                assertTrue(response.isOk)
                 assertEquals(org, response.unwrap())
             }
         }
@@ -122,7 +121,7 @@ class WebappDecryptionTest {
                 }
                 val org = ChallengeRequests(crs)
                 val challenges = org.publishJson().import(group)
-                assertTrue(challenges is Ok)
+                assertTrue(challenges.isOk)
                 assertEquals(org, challenges.unwrap())
             }
         }
@@ -151,7 +150,7 @@ class WebappDecryptionTest {
                 }
                 val org = ChallengeResponses(crs)
                 val responses = org.publishJson().import(group)
-                assertTrue(responses is Ok)
+                assertTrue(responses.isOk)
                 assertEquals(org, responses.unwrap())
             }
         }

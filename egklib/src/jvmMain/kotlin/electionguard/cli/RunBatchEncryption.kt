@@ -2,8 +2,8 @@
 
 package electionguard.cli
 
-import com.github.michaelbull.result.Err
 import com.github.michaelbull.result.unwrap
+import com.github.michaelbull.result.unwrapError
 import electionguard.ballot.*
 import electionguard.core.ElGamalPublicKey
 import electionguard.core.ElementModP
@@ -188,8 +188,8 @@ class RunBatchEncryption {
             count = 0 // start over each batch
             val consumerIn = makeConsumer(group, inputDir)
             val initResult = consumerIn.readElectionInitialized()
-            if (initResult is Err) {
-                println("readElectionInitialized error ${initResult.error}")
+            if (initResult.isErr) {
+                println("readElectionInitialized error ${initResult.unwrapError()}")
                 return
             }
             val electionInit = initResult.unwrap()
@@ -345,7 +345,7 @@ class RunBatchEncryption {
 
                     val decryptionWithPrimaryNonce = DecryptWithNonce(group, publicKeyEG, extendedBaseHash)
                     val decryptResult = with(decryptionWithPrimaryNonce) { encryptedBallot.decrypt(primaryNonce) }
-                    if (decryptResult is Err) {
+                    if (decryptResult.isErr) {
                         logger.warn { "CheckType.DecryptNonce: encrypted ballot fails decryption = $decryptResult" }
                     }
                 }

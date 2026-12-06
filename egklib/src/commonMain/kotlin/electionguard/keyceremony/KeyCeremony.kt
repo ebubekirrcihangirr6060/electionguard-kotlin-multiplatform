@@ -45,8 +45,8 @@ fun keyCeremonyExchange(trustees: List<KeyCeremonyTrusteeIF>, allowEncryptedFail
     trustees.forEach { t1 ->
         if (debug) println(" ${t1.id()} publicKeys()")
         val t1Result = t1.publicKeys()
-        if (t1Result is Err) {
-            publicKeyResults.add(t1Result)
+        if (t1Result.isErr) {
+            publicKeyResults.add(Err(t1Result.unwrapError()))
         } else {
             val t1Keys = t1Result.unwrap()
             publicKeys.add(t1Keys)
@@ -58,8 +58,8 @@ fun keyCeremonyExchange(trustees: List<KeyCeremonyTrusteeIF>, allowEncryptedFail
     }
 
     val errors = publicKeyResults.merge()
-    if (errors is Err) {
-        return Err("keyCeremonyExchange error exchanging public keys:\n ${errors.error}")
+    if (errors.isErr) {
+        return Err("keyCeremonyExchange error exchanging public keys:\n ${errors.unwrapError()}")
     }
 
     // exchange SecretKeyShares, and validate them
@@ -69,7 +69,7 @@ fun keyCeremonyExchange(trustees: List<KeyCeremonyTrusteeIF>, allowEncryptedFail
         trustees.filter { it.id() != owner.id() }.forEach { shareFor ->
             if (debug) println(" ${owner.id()} encryptedKeyShareFor() ${shareFor.id()}")
             val encryptedKeyShareResult = owner.encryptedKeyShareFor(shareFor.id())
-            if (encryptedKeyShareResult is Err) {
+            if (encryptedKeyShareResult.isErr) {
                 encryptedKeyResults.add(Err(encryptedKeyShareResult.unwrapError()))
                 keyShareFailures.add(KeyShareFailed(owner, shareFor))
             } else {
@@ -79,7 +79,7 @@ fun keyCeremonyExchange(trustees: List<KeyCeremonyTrusteeIF>, allowEncryptedFail
                             "(polynomialOwner ${secretKeyShare.polynomialOwner} secretShareFor ${secretKeyShare.secretShareFor})"
                 )
                 val receiveEncryptedKeyShareResult = shareFor.receiveEncryptedKeyShare(secretKeyShare)
-                if (receiveEncryptedKeyShareResult is Err) {
+                if (receiveEncryptedKeyShareResult.isErr) {
                     encryptedKeyResults.add(receiveEncryptedKeyShareResult)
                     keyShareFailures.add(KeyShareFailed(owner, shareFor))
                 }
@@ -105,7 +105,7 @@ fun keyCeremonyExchange(trustees: List<KeyCeremonyTrusteeIF>, allowEncryptedFail
     keyShareFailures.forEach {
         if (debug) println(" ${it.polynomialOwner.id()} secretShareFor ${it.secretShareFor.id()}")
         val keyShareResult = it.polynomialOwner.keyShareFor(it.secretShareFor.id())
-        if (keyShareResult is Ok) {
+        if (keyShareResult.isOk) {
             val keyShare = keyShareResult.unwrap()
             if (debug) println(" ${it.secretShareFor.id()} keyShareFor() ${keyShare.polynomialOwner}")
             keyResults.add(it.secretShareFor.receiveKeyShare(keyShare))
@@ -122,7 +122,7 @@ fun keyCeremonyExchange(trustees: List<KeyCeremonyTrusteeIF>, allowEncryptedFail
 
     if (allowEncryptedFailure) {
         val keyResultAll = keyResults.merge()
-        return if (keyResultAll is Ok) {
+        return if (keyResultAll.isOk) {
             Ok(KeyCeremonyResults(publicKeys))
         } else {
             val all = (keyResults + encryptedKeyResults).merge()
@@ -130,7 +130,7 @@ fun keyCeremonyExchange(trustees: List<KeyCeremonyTrusteeIF>, allowEncryptedFail
         }
     } else {
         val all = (keyResults + encryptedKeyResults).merge()
-        return if (all is Ok) {
+        return if (all.isOk) {
             Ok(KeyCeremonyResults(publicKeys))
         } else {
             Err("keyCeremonyExchange had failures exchanging shares:\n ${all.unwrapError()}")

@@ -1,6 +1,5 @@
 package electionguard.workflow
 
-import com.github.michaelbull.result.Err
 import electionguard.ballot.*
 import electionguard.core.*
 import electionguard.decrypt.DecryptingTrusteeDoerre
@@ -57,7 +56,7 @@ fun runFakeKeyCeremony(
 
     // exchange PublicKeys
     val exchangeResult = keyCeremonyExchange(trustees)
-    if (exchangeResult is Err) {
+    if (exchangeResult.isErr) {
         println("keyCeremonyExchange error = ${exchangeResult}")
     }
 

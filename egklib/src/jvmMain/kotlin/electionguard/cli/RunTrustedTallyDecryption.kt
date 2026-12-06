@@ -1,9 +1,9 @@
 package electionguard.cli
 
-import com.github.michaelbull.result.Err
 import com.github.michaelbull.result.Result
 import com.github.michaelbull.result.partition
 import com.github.michaelbull.result.unwrap
+import com.github.michaelbull.result.unwrapError
 import electionguard.ballot.DecryptionResult
 import electionguard.core.GroupContext
 import electionguard.core.getSystemDate
@@ -84,8 +84,8 @@ class RunTrustedTallyDecryption {
         ): List<DecryptingTrusteeIF> {
             val consumerIn = makeConsumer(group, inputDir)
             val initResult = consumerIn.readElectionInitialized()
-            if (initResult is Err) {
-                logger.error { initResult.error.toString() }
+            if (initResult.isErr) {
+                logger.error { initResult.unwrapError().toString() }
                 return emptyList()
             }
             val init = initResult.unwrap()
@@ -115,8 +115,8 @@ class RunTrustedTallyDecryption {
 
             val consumerIn = makeConsumer(group, inputDir)
             val result = consumerIn.readTallyResult()
-            if (result is Err) {
-                println("readTallyResult error ${result.error}")
+            if (result.isErr) {
+                println("readTallyResult error ${result.unwrapError()}")
                 return
             }
             val tallyResult = result.unwrap()

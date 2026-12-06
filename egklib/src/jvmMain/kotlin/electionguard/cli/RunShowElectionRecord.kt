@@ -1,6 +1,5 @@
 package electionguard.cli
 
-import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.Result
 import com.github.michaelbull.result.getError
 import com.github.michaelbull.result.unwrap
@@ -210,7 +209,7 @@ class RunShowElectionRecord {
             this.sortedBy { it.guardianId }.forEach { guardian ->
                 val result: Result<DecryptingTrusteeIF, ErrorMessages> =
                     consumer.readTrustee(trusteeDir, guardian.guardianId)
-                if (result is Ok) {
+                if (result.isOk) {
                     val trustee = result.unwrap()
                     builder.appendLine("  ${trustee.id()} xcoord=${trustee.xCoordinate()}")
                 } else {

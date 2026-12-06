@@ -1,6 +1,5 @@
 package electionguard.encrypt
 
-import com.github.michaelbull.result.Err
 import com.github.michaelbull.result.unwrap
 import electionguard.ballot.EncryptedBallot
 import electionguard.core.*
@@ -83,7 +82,7 @@ class AddEncryptedBallotTest {
             val ballot = ballotProvider.makeBallot()
             val result = encryptor.encryptAndCast(ballot, ErrorMessages("testEncryptAndCast"))
             assertNotNull(result)
-            assertTrue( encryptor.submit(result.confirmationCode, EncryptedBallot.BallotState.CAST) is Err)
+            assertTrue(encryptor.submit(result.confirmationCode, EncryptedBallot.BallotState.CAST).isErr)
         }
         encryptor.close()
 
@@ -118,7 +117,7 @@ class AddEncryptedBallotTest {
             val ballot = ballotProvider.makeBallot()
             val result = encryptor.encryptAndCast(ballot, ErrorMessages("testEncryptAndCastNoWrite"), false)
             assertNotNull(result)
-            assertTrue( encryptor.submit(result.confirmationCode, EncryptedBallot.BallotState.CAST) is Err)
+            assertTrue(encryptor.submit(result.confirmationCode, EncryptedBallot.BallotState.CAST).isErr)
         }
         encryptor.close()
 

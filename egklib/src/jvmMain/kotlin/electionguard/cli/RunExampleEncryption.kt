@@ -1,9 +1,8 @@
 package electionguard.cli
 
-import com.github.michaelbull.result.Err
-import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.getError
 import com.github.michaelbull.result.unwrap
+import com.github.michaelbull.result.unwrapError
 import electionguard.core.*
 import electionguard.encrypt.AddEncryptedBallot
 import electionguard.input.ManifestInputValidation
@@ -27,8 +26,8 @@ class RunExampleEncryption {
             val group = productionGroup()
             val consumerIn = makeConsumer(group, inputDir)
             val initResult = consumerIn.readElectionInitialized()
-            if (initResult is Err) {
-                println("readElectionInitialized error ${initResult.error}")
+            if (initResult.isErr) {
+                println("readElectionInitialized error ${initResult.unwrapError()}")
                 return
             }
             val electionInit = initResult.unwrap()
@@ -67,7 +66,7 @@ class RunExampleEncryption {
                     val challengeIt = Random.nextInt(nballots) < 2
                     if (challengeIt) {
                         val decryptResult = encryptor.challengeAndDecrypt(ccode)
-                        if (decryptResult is Ok) {
+                        if (decryptResult.isOk) {
                             println("challenged $ccode, decryption Ok = ${ballot == decryptResult.unwrap()}")
                         } else {
                             println("challengeAndDecrypt error = ${decryptResult.getError()}")

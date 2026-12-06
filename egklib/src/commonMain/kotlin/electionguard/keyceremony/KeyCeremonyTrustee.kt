@@ -78,7 +78,7 @@ open class KeyCeremonyTrustee(
         }
         if (errors.isEmpty()) {
             val validProofs: Result<Boolean, String> = publicKeys.validate()
-            if (validProofs is Err) {
+            if (validProofs.isErr) {
                 return validProofs
             }
             otherPublicKeys[publicKeys.guardianId] = publicKeys

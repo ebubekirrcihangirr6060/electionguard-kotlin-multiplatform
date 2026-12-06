@@ -5,6 +5,7 @@ import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.Result
 import com.github.michaelbull.result.partition
 import com.github.michaelbull.result.unwrap
+import com.github.michaelbull.result.unwrapError
 import electionguard.ballot.*
 import electionguard.core.*
 import electionguard.preencrypt.PreEncryptedContest
@@ -63,8 +64,8 @@ class DecryptPreencryptWithNonce(
             contest.sequenceOrder,
             ballotNonce)
 
-        if (contestDataResult is Err) {
-            return contestDataResult
+        if (contestDataResult.isErr) {
+            return Err(contestDataResult.unwrapError())
         }
         val contestData = contestDataResult.unwrap()
 

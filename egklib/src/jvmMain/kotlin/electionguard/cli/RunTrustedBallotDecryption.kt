@@ -1,8 +1,8 @@
 package electionguard.cli
 
-import com.github.michaelbull.result.Err
 import com.github.michaelbull.result.Result
 import com.github.michaelbull.result.unwrap
+import com.github.michaelbull.result.unwrapError
 import electionguard.ballot.EncryptedBallot
 import electionguard.ballot.DecryptedTallyOrBallot
 import electionguard.ballot.TallyResult
@@ -107,8 +107,8 @@ class RunTrustedBallotDecryption {
 
             val consumerIn = makeConsumer(group, inputDir)
             val result: Result<TallyResult, ErrorMessages> = consumerIn.readTallyResult()
-            if (result is Err) {
-                logger.error { result.error.toString() }
+            if (result.isErr) {
+                logger.error { result.unwrapError().toString() }
                 return 0
             }
             val tallyResult = result.unwrap()
