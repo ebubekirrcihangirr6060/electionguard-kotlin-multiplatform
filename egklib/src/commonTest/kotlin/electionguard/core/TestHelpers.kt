@@ -8,6 +8,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.random.Random
 import kotlin.random.nextUInt
+import kotlin.time.Duration.Companion.minutes
 
 /**
  * Kotest requires its properties to be executed as a suspending function. To make this all work,
@@ -19,7 +20,7 @@ import kotlin.random.nextUInt
 fun runTest(f: suspend TestScope.() -> Unit) {
     // another benefit of having this wrapper code: we don't have to have the OptIn thing
     // at the top of every unit test file
-    kotlinx.coroutines.test.runTest(EmptyCoroutineContext, 10_1000L, f)
+    kotlinx.coroutines.test.runTest(EmptyCoroutineContext, timeout = 10.minutes, testBody = f) // was dispatchTimeoutMs=101s; total timeout must cover long fuzz tests
 }
 
 /*
