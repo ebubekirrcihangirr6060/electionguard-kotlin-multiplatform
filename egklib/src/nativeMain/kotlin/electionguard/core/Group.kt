@@ -8,7 +8,7 @@ import platform.posix.free
 import platform.posix.uint64_tVar
 
 private val productionGroups4096 : Map<PowRadixOption, ProductionGroupContext> =
-    PowRadixOption.values().associateWith {
+    PowRadixOption.entries.associateWith {
         ProductionGroupContext(
             pBytes = Primes4096.largePrimeBytes,
             qBytes = Primes4096.smallPrimeBytes,
@@ -25,7 +25,7 @@ private val productionGroups4096 : Map<PowRadixOption, ProductionGroupContext> =
     }
 
 private val productionGroups3072 =
-    PowRadixOption.values().associateWith {
+    PowRadixOption.entries.associateWith {
         ProductionGroupContext(
             pBytes = Primes3072.largePrimeBytes,
             qBytes = Primes3072.smallPrimeBytes,
