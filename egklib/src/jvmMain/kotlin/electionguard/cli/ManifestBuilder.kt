@@ -183,9 +183,9 @@ class ManifestBuilder(val manifestName: String = electionScopeId, styleDef : Str
 fun buildTestManifest(ncontests: Int, nselections: Int) : Manifest {
     val builder = ManifestBuilder()
     var ccount = 1
-    List(ncontests) {
+    repeat(ncontests) {
         val contestBuilder = builder.addContest("contest${it+1}", it+1)
-        List(nselections) { selIdx ->
+        repeat(nselections) { selIdx ->
             contestBuilder.addSelection("selection${ccount}", "candidate${ccount}", selIdx+1)
             ccount++
         }

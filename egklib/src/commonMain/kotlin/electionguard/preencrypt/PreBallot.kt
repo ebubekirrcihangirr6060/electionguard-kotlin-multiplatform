@@ -64,7 +64,7 @@ internal fun MarkedPreEncryptedBallot.makePreBallot(preeBallot : PreEncryptedBal
 
         // find the selected selections by their shortCode
         val preSelections = mutableListOf<PreEncryptedSelection>()
-        markedContest.selectedCodes.map { selectedShortCode ->
+        markedContest.selectedCodes.forEach { selectedShortCode ->
             val selection = preeContest.selections.find { it.shortCode == selectedShortCode }
             if (selection == null) {
                 errs.add("Cant find PreEncryptedSelection $selectedShortCode")
