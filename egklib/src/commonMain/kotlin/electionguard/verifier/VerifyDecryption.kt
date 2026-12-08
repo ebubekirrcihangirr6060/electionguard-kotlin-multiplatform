@@ -198,7 +198,8 @@ class VerifyDecryption(
         verify: (DecryptedTallyOrBallot) -> Boolean
     ) = launch(Dispatchers.Default) {
         for (dballot in input) {
-            verify(dballot)
+            val ok = verify(dballot)
+            if (debug && !ok) println("VerifyDecryption failed for ${dballot.id}")
             yield()
         }
     }

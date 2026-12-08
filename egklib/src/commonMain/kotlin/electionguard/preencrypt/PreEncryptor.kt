@@ -57,7 +57,7 @@ class PreEncryptor(
         // make sure selections are sorted by sequence number
         val sortedSelections = this.selections.sortedBy { it.sequenceOrder }
         val sortedSelectionIndices = sortedSelections.map { it.sequenceOrder }
-        sortedSelections.map {
+        sortedSelections.forEach {
             preeSelections.add( preencryptSelection(primaryNonce, this.sequenceOrder, it.selectionId, it.sequenceOrder, sortedSelectionIndices))
         }
 

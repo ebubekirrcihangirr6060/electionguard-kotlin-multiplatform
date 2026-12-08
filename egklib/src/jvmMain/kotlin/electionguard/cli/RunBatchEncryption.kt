@@ -356,7 +356,6 @@ class RunBatchEncryption {
         }
 
         // the ballot reading is in its own coroutine
-        @ExperimentalCoroutinesApi
         private fun CoroutineScope.produceBallots(producer: Iterable<PlaintextBallot>): ReceiveChannel<PlaintextBallot> =
             produce {
                 for (ballot in producer) {
