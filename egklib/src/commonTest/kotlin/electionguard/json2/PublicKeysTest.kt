@@ -6,7 +6,6 @@ import electionguard.keyceremony.PublicKeys
 import electionguard.util.ErrorMessages
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.int
-import io.kotest.property.arbitrary.single
 import io.kotest.property.arbitrary.string
 import io.kotest.property.checkAll
 import kotlin.test.*
@@ -25,8 +24,8 @@ class PublicKeysTest {
 
                 val proofs = mutableListOf<SchnorrProof>()
                 repeat(quota) {
-                    val kp = elGamalKeypairs(group).single()
-                    val nonce = elementsModQ(group).single()
+                    val kp = elGamalKeypairs(group).bind()
+                    val nonce = elementsModQ(group).bind()
                     proofs.add(kp.schnorrProof(xcoord, it, nonce))
                 }
                 val publicKey = PublicKeys(id, xcoord, proofs)
