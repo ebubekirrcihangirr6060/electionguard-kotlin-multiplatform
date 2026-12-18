@@ -13,7 +13,6 @@ import electionguard.decrypt.ChallengeResponse
 import electionguard.decrypt.PartialDecryption
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.int
-import io.kotest.property.arbitrary.single
 import io.kotest.property.arbitrary.string
 import io.kotest.property.checkAll
 import kotlin.test.Test
@@ -58,7 +57,7 @@ class WebappDecryptionTest {
                 propTestFastConfig,
                 Arb.int(min = 1, max = 11),
             ) {  nrequests ->
-                val qList = List(nrequests) { elementsModP(group, minimum = 2).single() }
+                val qList = List(nrequests) { elementsModP(group, minimum = 2).bind() }
                 val org = DecryptRequest(qList)
                 val request = org.publishJson().import(group)
                 assertTrue(request.isOk)
@@ -84,10 +83,10 @@ class WebappDecryptionTest {
                 val partials = List(nrequests) {
                     PartialDecryption(
                     name + it,
-                        elementsModP(group, minimum = 2).single(),
-                        elementsModQ(group, minimum = 2).single(),
-                        elementsModP(group, minimum = 2).single(),
-                        elementsModP(group, minimum = 2).single(),
+                        elementsModP(group, minimum = 2).bind(),
+                        elementsModQ(group, minimum = 2).bind(),
+                        elementsModP(group, minimum = 2).bind(),
+                        elementsModP(group, minimum = 2).bind(),
                     )
                 }
                 val org = DecryptResponse(partials)
@@ -115,8 +114,8 @@ class WebappDecryptionTest {
                 val crs = List(nrequests) {
                     ChallengeRequest(
                         name + it,
-                        elementsModQ(group, minimum = 2).single(),
-                        elementsModQ(group, minimum = 2).single(),
+                        elementsModQ(group, minimum = 2).bind(),
+                        elementsModQ(group, minimum = 2).bind(),
                     )
                 }
                 val org = ChallengeRequests(crs)
@@ -145,7 +144,7 @@ class WebappDecryptionTest {
                 val crs = List(nrequests) {
                     ChallengeResponse(
                         name + it,
-                        elementsModQ(group, minimum = 2).single(),
+                        elementsModQ(group, minimum = 2).bind(),
                     )
                 }
                 val org = ChallengeResponses(crs)
