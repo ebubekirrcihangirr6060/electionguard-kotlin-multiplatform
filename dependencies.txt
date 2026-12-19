@@ -1,110 +1,119 @@
-10/23/2023
+12/19/2026
 
-$ ./gradlew -q egklib:dependencies --configuration jvmRuntimeClasspath
+$ ./gradlew -q :egklib:dependencies --configuration jvmRuntimeClasspath
 
 ------------------------------------------------------------
 Project ':egklib'
 ------------------------------------------------------------
 
-jvmRuntimeClasspath - Runtime classpath of jvm/main.
-+--- org.jetbrains.kotlin:kotlin-stdlib:1.9.20
-|    +--- org.jetbrains:annotations:13.0
-|    +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0 -> 1.9.20 (c)
-|    \--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0 -> 1.9.20 (c)
-+--- com.michael-bull.kotlin-result:kotlin-result:1.1.18
-|    \--- com.michael-bull.kotlin-result:kotlin-result-jvm:1.1.18
-|         \--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.10 -> 1.9.20
-|              +--- org.jetbrains.kotlin:kotlin-stdlib:1.9.20 (*)
-|              \--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.20
-|                   \--- org.jetbrains.kotlin:kotlin-stdlib:1.9.20 (*)
+jvmRuntimeClasspath - Runtime classpath of 'jvm/main'.
++--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0
+|    +--- org.jetbrains:annotations:13.0 -> 23.0.0
+|    +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0 -> 1.9.10 (c)
+|    \--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0 -> 1.9.10 (c)
++--- com.michael-bull.kotlin-result:kotlin-result:2.3.1
+|    \--- com.michael-bull.kotlin-result:kotlin-result-jvm:2.3.1
+|         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.10 -> 2.5.0 (*)
 +--- org.jetbrains.kotlinx:kotlinx-cli:0.3.6
 |    \--- org.jetbrains.kotlinx:kotlinx-cli-jvm:0.3.6
-|         \--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.10 -> 1.9.20 (*)
-+--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4
-|    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.4
-|         +--- org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.6.4
-|         |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.4 (c)
-|         |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4 (c)
-|         \--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.21 -> 1.9.20 (*)
-+--- org.jetbrains.kotlinx:kotlinx-datetime:0.4.1
-|    \--- org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.4.1
-|         \--- org.jetbrains.kotlin:kotlin-stdlib:1.8.21 -> 1.9.20 (*)
-+--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0
-|    \--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.6.0
-|         +--- org.jetbrains.kotlin:kotlin-stdlib:1.9.0 -> 1.9.20 (*)
-|         +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.6.0
-|         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.6.0 (c)
-|         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.6.0 (c)
-|         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0 (c)
-|         |    \--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.6.0 (c)
-|         \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.6.0
-|              \--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.6.0
-|                   +--- org.jetbrains.kotlin:kotlin-stdlib:1.9.0 -> 1.9.20 (*)
-|                   \--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.6.0 (*)
-+--- io.github.oshai:kotlin-logging:5.1.0
-|    \--- io.github.oshai:kotlin-logging-jvm:5.1.0
-|         \--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 -> 1.9.20 (*)
-\--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.20 (*)
+|         \--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.10
+|              +--- org.jetbrains.kotlin:kotlin-stdlib:1.9.10 -> 2.5.0 (*)
+|              \--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10
+|                   \--- org.jetbrains.kotlin:kotlin-stdlib:1.9.10 -> 2.5.0 (*)
++--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
+|    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0
+|         +--- org.jetbrains:annotations:23.0.0
+|         +--- org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0
+|         |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0 (c)
+|         |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (c)
+|         \--- org.jetbrains.kotlin:kotlin-stdlib:2.2.20 -> 2.5.0 (*)
++--- org.jetbrains.kotlinx:kotlinx-datetime:0.5.0
+|    \--- org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.5.0
+|         \--- org.jetbrains.kotlin:kotlin-stdlib:1.9.21 -> 2.5.0 (*)
++--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0
+|    \--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0
+|         +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0
+|         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0 (c)
+|         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0 (c)
+|         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0 (c)
+|         |    \--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0 (c)
+|         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.10 -> 2.5.0 (*)
+|         \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0
+|              \--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0
+|                   +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0 (*)
+|                   \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.10 -> 2.5.0 (*)
+\--- io.github.oshai:kotlin-logging:8.0.7
+     \--- io.github.oshai:kotlin-logging-jvm:8.0.7
+          \--- org.jetbrains.kotlin:kotlin-stdlib:2.1.21 -> 2.5.0 (*)
 
 (c) - A dependency constraint, not a dependency. The dependency affected by the constraint occurs elsewhere in the tree.
 (*) - Indicates repeated occurrences of a transitive dependency subtree. Gradle expands transitive dependency subtrees only once per project; repeat occurrences only display the root of the subtree, followed by this annotation.
 
+A web-based, searchable dependency report is available by adding the --scan option.
+
 ==================================================================================
 
-$ ./gradlew -q egkliball:dependencies --configuration runtimeClasspath
+$ ./gradlew -q :egkliball:dependencies --configuration runtimeClasspath
 
 ------------------------------------------------------------
 Project ':egkliball'
 ------------------------------------------------------------
 
-runtimeClasspath - Runtime classpath of null/main.
-+--- org.jetbrains.kotlin:kotlin-stdlib:1.9.20
-|    +--- org.jetbrains:annotations:13.0
+runtimeClasspath - Runtime classpath of 'main'.
++--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0
+|    +--- org.jetbrains:annotations:13.0 -> 23.0.0
 |    +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0 -> 1.9.10 (c)
-|    +--- org.jetbrains.kotlin:kotlin-stdlib-common:1.9.20 (c)
+|    +--- org.jetbrains.kotlin:kotlin-stdlib-common:2.5.0 (c)
 |    \--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0 -> 1.9.10 (c)
-+--- com.michael-bull.kotlin-result:kotlin-result:1.1.18
-|    \--- com.michael-bull.kotlin-result:kotlin-result-jvm:1.1.18
-|         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.10 -> 1.9.10
-|         |    +--- org.jetbrains.kotlin:kotlin-stdlib:1.9.10 -> 1.9.20 (*)
-|         |    \--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10
-|         |         \--- org.jetbrains.kotlin:kotlin-stdlib:1.9.10 -> 1.9.20 (*)
-|         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.10 -> 1.9.20
-|              \--- org.jetbrains.kotlin:kotlin-stdlib:1.9.20 (*)
-+--- org.jetbrains.kotlinx:kotlinx-cli:0.3.6
-|    \--- org.jetbrains.kotlinx:kotlinx-cli-jvm:0.3.6
-|         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.10 (*)
-|         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.9.10 -> 1.9.20 (*)
-+--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4
-|    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.4
-|         +--- org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.6.4
-|         |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.4 (c)
-|         |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4 (c)
-|         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.6.21 -> 1.9.10 (*)
-|         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.6.21 -> 1.9.20 (*)
-+--- org.jetbrains.kotlinx:kotlinx-datetime:0.4.1
-|    \--- org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.4.1
-|         +--- org.jetbrains.kotlin:kotlin-stdlib:1.8.21 -> 1.9.20 (*)
-|         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.21 -> 1.9.20 (*)
-+--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0
-|    \--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.6.0
-|         +--- org.jetbrains.kotlin:kotlin-stdlib:1.9.0 -> 1.9.20 (*)
-|         +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.6.0
-|         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.6.0 (c)
-|         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.6.0 (c)
-|         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0 (c)
-|         |    \--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.6.0 (c)
-|         +--- org.jetbrains.kotlin:kotlin-stdlib-common:1.9.0 -> 1.9.20 (*)
-|         \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.6.0
-|              \--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.6.0
-|                   +--- org.jetbrains.kotlin:kotlin-stdlib:1.9.0 -> 1.9.20 (*)
-|                   +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.6.0 (*)
-|                   \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.9.0 -> 1.9.20 (*)
-+--- io.github.oshai:kotlin-logging:5.1.0
-|    \--- io.github.oshai:kotlin-logging-jvm:5.1.0
-|         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 -> 1.9.10 (*)
-|         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 1.9.20 (*)
-\--- ch.qos.logback:logback-classic:1.4.11
-     +--- ch.qos.logback:logback-core:1.4.11
-     \--- org.slf4j:slf4j-api:2.0.7
++--- project ':egklib'
+|    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
+|    +--- com.michael-bull.kotlin-result:kotlin-result:2.3.1
+|    |    \--- com.michael-bull.kotlin-result:kotlin-result-jvm:2.3.1
+|    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.10 -> 2.5.0 (*)
+|    +--- org.jetbrains.kotlinx:kotlinx-cli:0.3.6
+|    |    \--- org.jetbrains.kotlinx:kotlinx-cli-jvm:0.3.6
+|    |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.10
+|    |         |    +--- org.jetbrains.kotlin:kotlin-stdlib:1.9.10 -> 2.5.0 (*)
+|    |         |    \--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10
+|    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:1.9.10 -> 2.5.0 (*)
+|    |         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.9.10 -> 2.5.0
+|    |              \--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
+|    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
+|    |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0
+|    |         +--- org.jetbrains:annotations:23.0.0
+|    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0
+|    |         |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0 (c)
+|    |         |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (c)
+|    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.2.20 -> 2.5.0 (*)
+|    +--- org.jetbrains.kotlinx:kotlinx-datetime:0.5.0
+|    |    \--- org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.5.0
+|    |         \--- org.jetbrains.kotlin:kotlin-stdlib:1.9.21 -> 2.5.0 (*)
+|    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0
+|    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0
+|    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0
+|    |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0 (c)
+|    |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0 (c)
+|    |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0 (c)
+|    |         |    \--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0 (c)
+|    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.10 -> 2.5.0 (*)
+|    |         \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0
+|    |              \--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0
+|    |                   +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0 (*)
+|    |                   \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.10 -> 2.5.0 (*)
+|    \--- io.github.oshai:kotlin-logging:8.0.7
+|         \--- io.github.oshai:kotlin-logging-jvm:8.0.7
+|              \--- org.jetbrains.kotlin:kotlin-stdlib:2.1.21 -> 2.5.0 (*)
++--- com.michael-bull.kotlin-result:kotlin-result:2.3.1 (*)
++--- org.jetbrains.kotlinx:kotlinx-cli:0.3.6 (*)
++--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
++--- org.jetbrains.kotlinx:kotlinx-datetime:0.5.0 (*)
++--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0 (*)
++--- io.github.oshai:kotlin-logging:8.0.7 (*)
+\--- ch.qos.logback:logback-classic:1.6.8
+     +--- ch.qos.logback:logback-core:1.6.8
+     \--- org.slf4j:slf4j-api:2.0.19
 
+(c) - A dependency constraint, not a dependency. The dependency affected by the constraint occurs elsewhere in the tree.
+(*) - Indicates repeated occurrences of a transitive dependency subtree. Gradle expands transitive dependency subtrees only once per project; repeat occurrences only display the root of the subtree, followed by this annotation.
+
+A web-based, searchable dependency report is available by adding the --scan option.
