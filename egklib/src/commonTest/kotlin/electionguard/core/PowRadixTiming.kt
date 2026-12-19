@@ -133,10 +133,10 @@ class PowRadixTiming {
         val elemps = nonces.map { group.gPowP(it) }
 
         var starting = getSystemTimeInMillis()
-        elemps.reduce { a, b -> a * b }
+        val product = elemps.reduce { a, b -> a * b }
         var duration = getSystemTimeInMillis() - starting
         var peracc = duration.toDouble() / n
-        println(" multiply took $duration msec for $n = $peracc msec per multiply")
+        println(" multiply took $duration msec for $n = $peracc msec per multiply (hash=${product.hashCode()})")
 
         starting = getSystemTimeInMillis()
         elemps.forEach { it * it }
