@@ -34,7 +34,7 @@ Summary of toolchain, dependency, test infrastructure, and CI upgrades:
 | `kotest-property` | `5.7.2` | `6.2.7` | Property-based test suite verified |
 | `mockk` | `1.13.7` | `1.14.13` | JVM test mocking verified |
 | GitHub Actions (`unit-tests.yml`) | `checkout@v2`, `setup-java@v2` (Zulu) | `checkout@v4`, `setup-java@v4` (Temurin 17), `gradle/actions/setup-gradle@v4` | Runs `./gradlew :egklib:jvmTest` on push and PR |
-| GitHub Actions (`codeql.yml`) | `checkout@v3`, `setup-java@v3`, `codeql-action@v2` | `checkout@v4`, `setup-java@v4` (Temurin 17), `setup-gradle@v4`, `codeql-action@v3` | Updated to supported action versions |
+| GitHub Actions (`codeql.yml`) | `checkout@v3`, `setup-java@v3`, `codeql-action@v2` | `checkout@v4`, `setup-java@v4` (Temurin 17), `setup-gradle@v4`, `codeql-action@v3` | Updated to supported action versions. Known limitation: the CodeQL Kotlin extractor supports Kotlin below 2.4.30, so analysis is skipped with a warning until CodeQL supports Kotlin 2.5.0 |
 
 
 ### Source Code Migration
