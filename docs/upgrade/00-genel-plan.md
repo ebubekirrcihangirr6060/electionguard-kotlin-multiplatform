@@ -17,11 +17,11 @@ Bu belge, hocamızın verdiği 3 haftalık **`electionguard-kotlin-multiplatform
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Bölüm A** | Ebubekir (Lider) | `main` (tamamlandı) | Gradle 9.9.3, Kotlin 2.5.0, version catalog güncellemesi (kod değişikliği gerektirmeyenler), build script DSL göçü, `gradle.properties` temizliği, K2 ile derleme — **Durum: Tamamlandı (`main` üzerinde: `e361152`, `9bbf88e`, `adaf171`; 405 geçti, 1 atlandı, 0 hata)** | Yok | 2026-12-06 – 2026-12-13 |
 | **Bölüm B** | Ebubekir | `main` (tamamlandı) | `kotlin-result` 1.1.18 -> 2.3.1 göçü (66 dosya, 148 import, 82 `unwrap()`, `is Ok`/`is Err`, `getError()`) — **Durum: Tamamlandı (`main` üzerinde; 405 geçti, 1 atlandı, 0 hata)** | Bölüm A | 2026-12-13 – 2026-12-20 |
-| **Bölüm C** | Gazi Demir (`@GaziFe`) | `upgrade/part-c-main-libs` | Ana kod kütüphaneleri: `kotlinx-datetime`, `kotlin-logging` + `logback`, `kotlinx-cli` kontrolü, enum `.entries`, `@OptIn` & K2 uyarıları, `progressbar`, `coroutines` | Bölüm A ve B `main`'de hazır; hemen başlayabilirsin | 2026-12-14 – 2026-12-24 |
-| **Bölüm D** | Abdullah Kadir Çelik (`@Kadircelik-stack`) | `upgrade/part-d-tests-ci` | Test altyapısı, CI ve dokümantasyon: JUnit 6, `kotest-property` 6, `coroutines-test`, `mockk`, GitHub Actions, `README.md` / `dependencies.txt` / `UPGRADE` notları | Bölüm A ve B `main`'de hazır; hemen başlayabilirsin | 2026-12-14 – 2026-12-24 |
-| **Final** | Tüm Ekip | `main` | Son entegrasyon, tam `./gradlew build` ve `./gradlew :egklib:jvmTest` doğrulaması, teslim kontrolü | A, B, C, D | 2026-12-25 – 2026-12-27 |
+| **Bölüm C** | Gazi Demir (`@GaziFe`) | `upgrade/part-c-main-libs` (tamamlandı) | Ana kod kütüphaneleri: `kotlinx-datetime`, `kotlin-logging` + `logback`, `kotlinx-cli` kontrolü, enum `.entries`, `@OptIn` & K2 uyarıları, `progressbar`, `coroutines` | Bölüm A ve B `main`'de hazır; hemen başlayabilirsin | 2026-12-14 – 2026-12-24 |
+| **Bölüm D** | Abdullah Kadir Çelik (`@Kadircelik-stack`) | `upgrade/part-d-tests-ci` (tamamlandı) | Test altyapısı, CI ve dokümantasyon: JUnit 6, `kotest-property` 6, `coroutines-test`, `mockk`, GitHub Actions, `README.md` / `dependencies.txt` / `UPGRADE` notları | Bölüm A ve B `main`'de hazır; hemen başlayabilirsin | 2026-12-14 – 2026-12-24 |
+| **Final** | Tüm Ekip | `final/teslim` (tamamlandı) | Son entegrasyon, tam `./gradlew build` ve `./gradlew :egklib:jvmTest` doğrulaması, teslim kontrolü | A, B, C, D | 2026-12-25 – 2026-12-27 |
 
-> **Durum:** Bölüm A ve B `main`'de hazır; hemen başlayabilirsin. (Commit'ler: `e361152`, `9bbf88e`, `adaf171`; testler: 405 geçti, 1 atlandı, 0 hata.)
+> **Durum:** Bölüm A, B, C ve D tamamlandı ve `final/teslim` dalında birleştirildi. Bölüm C: `kotlinx-datetime` 0.8.0, enum `.entries`, K2 uyarı temizliği. Bölüm D: JUnit 6, Kotest 6, MockK, CI iş akışları, dokümantasyon.
 
 ### Bölüm A ve Bölüm B Özeti (Ebubekir)
 
@@ -39,7 +39,7 @@ Tüm sürümler **2026-12-06** tarihinde Maven Central üzerinden doğrulanmış
 | `foojay-resolver-convention` | `0.5.0` | `1.0.0` | **Bölüm A (yükseltildi)** | `settings.gradle.kts` |
 | `kotlinx-coroutines` | `1.8.0-RC2` | `1.11.0` | **Bölüm A (yükseltildi)** | Ana kod + `coroutines-test` |
 | `kotlinx-serialization-json` | `1.6.2` | `1.13.0` | **Bölüm A (yükseltildi)** | Katalog güncellemesi |
-| `kotlinx-datetime` | `0.5.0` | `0.8.0` | **Gazi (Görev 2)** | `Instant` ve `Clock` -> `kotlin.time` |
+| `kotlinx-datetime` | `0.5.0` | `0.8.0` | **Bölüm C (yükseltildi)** | `Instant` ve `Clock` -> `kotlin.time` |
 | `kotlinx-cli` | `0.3.6` | `0.3.6` | **Sabit** | Yeni sürüm yok, sabit kalır |
 | `kotlin-result` | `1.1.18` | `2.3.1` | **Bölüm B (yükseltildi)** | `main` üzerinde göç tamamlandı |
 | `kotlin-logging` | `6.0.3` | `8.0.7` | **Bölüm A (yükseltildi)** | Bölüm C'de runtime log ve deprecation kontrolü |
@@ -47,9 +47,9 @@ Tüm sürümler **2026-12-06** tarihinde Maven Central üzerinden doğrulanmış
 | `ktor` | `2.3.4` | `3.6.2` | **Bölüm A (yükseltildi)** | Kodda yok, sadece katalog (`ktor-server-tests-jvm` 3.x'te kalktı; `ktor-server-test-host` `kotlin-version` bug'ı düzeltilir) |
 | `xmlutil` | `0.86.3` | `1.0.2.1` | **Bölüm A (yükseltildi)** | Sadece katalog |
 | `pbandk` | `0.14.2` | `0.16.0` | **Bölüm A (yükseltildi)** | Sadece devre dışı `nativeMain` içinde |
-| `junit-jupiter` | `5.10.0` | `6.1.3` | **Bölüm A (yükseltildi)** | `junit-platform-launcher` eklendi; Bölüm D'de test doğrulaması |
-| `kotest-property` | `5.7.2` | `6.2.7` | **Bölüm A (yükseltildi)** | 29 dosya / 88 eşleşme; derleniyor, Bölüm D'de test doğrulaması |
-| `mockk` | `1.13.7` | `1.14.13` | **Bölüm A (yükseltildi)** | 1 test dosyası; derleniyor, Bölüm D'de test doğrulaması |
+| `junit-jupiter` | `5.10.0` | `6.1.3` | **Bölüm A (yükseltildi)** | `junit-platform-launcher` eklendi; Bölüm D'de test doğrulaması tamamlandı |
+| `kotest-property` | `5.7.2` | `6.2.7` | **Bölüm A (yükseltildi)** | 29 dosya / 88 eşleşme; Bölüm D'de test doğrulaması tamamlandı (kalan `Arb.single()` kullanımları giderildi) |
+| `mockk` | `1.13.7` | `1.14.13` | **Bölüm A (yükseltildi)** | 1 test dosyası; Bölüm D'de test doğrulaması tamamlandı |
 | `progressbar` | `0.9.3` | `0.10.2` | **Bölüm A (yükseltildi)** | `egklib/build.gradle.kts` içinde hardcoded |
 
 ## Merge Sırası
