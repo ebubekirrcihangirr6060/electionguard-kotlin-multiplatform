@@ -12,7 +12,6 @@ import electionguard.cli.ManifestBuilder
 import electionguard.input.RandomBallotProvider
 import electionguard.json2.*
 import electionguard.util.ErrorMessages
-import io.kotest.property.arbitrary.single
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -100,7 +99,7 @@ class ConfirmationCodeTestVector {
             val msgs = validator.validate(ballot)
             println(msgs)
             if ( !msgs.hasErrors() ) {
-                val codeBaux = byteArrays(11).single()
+                val codeBaux = kotlin.random.Random.nextBytes(11)
                 val eballot = encryptor.encrypt(ballot, codeBaux, ErrorMessages("makeConfirmationCodeTestVector"))!!
                 eballots.add(eballot)
                 useBallots.add(ballot)
