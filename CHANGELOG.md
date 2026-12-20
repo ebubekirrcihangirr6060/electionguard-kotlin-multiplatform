@@ -17,7 +17,7 @@ Summary of toolchain, dependency, test infrastructure, and CI upgrades:
 | :--- | :--- | :--- | :--- |
 | `kotlinx-coroutines` | `1.8.0-RC2` | `1.11.0` | Core and `kotlinx-coroutines-test` |
 | `kotlinx-serialization-json` | `1.6.2` | `1.13.0` | Version catalog updated |
-| `kotlinx-datetime` | `0.5.0` | `0.8.0` | Upgraded in Part C (`upgrade/part-c-main-libs`) |
+| `kotlinx-datetime` | `0.5.0` | `0.8.0` | Migrated in Part C: `Instant` and `Clock` moved to `kotlin.time` |
 | `kotlinx-cli` | `0.3.6` | `0.3.6` | Unchanged (latest stable) |
 | `kotlin-result` | `1.1.18` | `2.3.1` | Full API migration (`unwrap()`, `is Ok`/`is Err`, `getError()`) |
 | `kotlin-logging` | `6.0.3` | `8.0.7` | Updated in version catalog |
@@ -35,3 +35,15 @@ Summary of toolchain, dependency, test infrastructure, and CI upgrades:
 | `mockk` | `1.13.7` | `1.14.13` | JVM test mocking verified |
 | GitHub Actions (`unit-tests.yml`) | `checkout@v2`, `setup-java@v2` (Zulu) | `checkout@v4`, `setup-java@v4` (Temurin 17), `gradle/actions/setup-gradle@v4` | Runs `./gradlew :egklib:jvmTest` on push and PR |
 | GitHub Actions (`codeql.yml`) | `checkout@v3`, `setup-java@v3`, `codeql-action@v2` | `checkout@v4`, `setup-java@v4` (Temurin 17), `setup-gradle@v4`, `codeql-action@v3` | Updated to supported action versions |
+
+
+### Source Code Migration
+| Part | Change | Notes |
+| :--- | :--- | :--- |
+| A | Gradle and Kotlin upgrade, version catalog, build script cleanup | K2 compiler enabled |
+| B | `kotlin-result` 2.3.1 API migration | `unwrap()`, `is Ok`/`is Err`, `getError()` |
+| C | `kotlinx-datetime` 0.8.0, enum `.values()` replaced by `.entries`, K2 warning cleanup | Redundant `@OptIn` removed |
+| D | Test, CI and documentation upgrade | Deprecated `Arb.single()` calls removed, redundant `!!` and `.toInt()` removed in tests |
+
+### Verification
+`./gradlew clean build` and `./gradlew :egklib:jvmTest` were run on Java 17 on the integration branch `final/teslim` (Parts A, B, C and D combined). Result: 406 tests, 405 passed, 1 skipped, 0 failed. The `--help` option was checked for `RunCreateElectionConfig` and `RunAccumulateTally`.

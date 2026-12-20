@@ -69,6 +69,7 @@ These are JSON files that give inputs and expected outputs for the purpose of te
 
 ## Upgrade Notes
 This project has been upgraded to **Kotlin 2.5.0** (K2 compiler), **Gradle 9.9.3**, **JUnit 6.1.3**, **Kotest 6.2.7**, **Kotlinx Coroutines 1.11.0**, **Kotlin Result 2.3.1**, and **MockK 1.14.13** on **Java 17**.
+Parts A (build), B (`kotlin-result`), C (main-code libraries, `kotlinx-datetime` 0.8.0, enum `entries`, K2 warnings) and D (tests, CI, documentation) are complete. `./gradlew clean build` and `./gradlew :egklib:jvmTest` pass (406 tests, 405 passed, 1 skipped, 0 failed).
 For the full list of dependency and toolchain version changes, see [CHANGELOG.md](CHANGELOG.md).
 
 ## Authors
