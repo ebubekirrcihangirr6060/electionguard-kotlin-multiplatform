@@ -19,9 +19,9 @@ Bu belge, hocamızın verdiği 3 haftalık **`electionguard-kotlin-multiplatform
 | **Bölüm B** | Ebubekir | `main` (tamamlandı) | `kotlin-result` 1.1.18 -> 2.3.1 göçü (66 dosya, 148 import, 82 `unwrap()`, `is Ok`/`is Err`, `getError()`) — **Durum: Tamamlandı (`main` üzerinde; 405 geçti, 1 atlandı, 0 hata)** | Bölüm A | 2026-12-13 – 2026-12-20 |
 | **Bölüm C** | Gazi Demir (`@GaziFe`) | `upgrade/part-c-main-libs` (tamamlandı) | Ana kod kütüphaneleri: `kotlinx-datetime`, `kotlin-logging` + `logback`, `kotlinx-cli` kontrolü, enum `.entries`, `@OptIn` & K2 uyarıları, `progressbar`, `coroutines` | Bölüm A ve B `main`'de hazır; hemen başlayabilirsin | 2026-12-14 – 2026-12-24 |
 | **Bölüm D** | Abdullah Kadir Çelik (`@Kadircelik-stack`) | `upgrade/part-d-tests-ci` (tamamlandı) | Test altyapısı, CI ve dokümantasyon: JUnit 6, `kotest-property` 6, `coroutines-test`, `mockk`, GitHub Actions, `README.md` / `dependencies.txt` / `UPGRADE` notları | Bölüm A ve B `main`'de hazır; hemen başlayabilirsin | 2026-12-14 – 2026-12-24 |
-| **Final** | Tüm Ekip | `final/teslim` (tamamlandı) | Son entegrasyon, tam `./gradlew build` ve `./gradlew :egklib:jvmTest` doğrulaması, teslim kontrolü | A, B, C, D | 2026-12-25 – 2026-12-27 |
+| **Final** | Tüm Ekip | `main` (tamamlandı) | Son entegrasyon, tam `./gradlew build` ve `./gradlew :egklib:jvmTest` doğrulaması, teslim kontrolü | A, B, C, D | 2026-12-25 – 2026-12-27 |
 
-> **Durum:** Bölüm A, B, C ve D tamamlandı ve `final/teslim` dalında birleştirildi. Bölüm C: `kotlinx-datetime` 0.8.0, enum `.entries`, K2 uyarı temizliği. Bölüm D: JUnit 6, Kotest 6, MockK, CI iş akışları, dokümantasyon.
+> **Durum:** Bölüm A, B, C ve D tamamlandı ve `main` dalında birleştirildi. Bölüm C PR #3, Bölüm D PR #4 ile `main`'e merge edildi. Bölüm C: `kotlinx-datetime` 0.8.0, enum `.entries`, K2 uyarı temizliği. Bölüm D: JUnit 6, Kotest 6, MockK, CI iş akışları, dokümantasyon.
 
 ### Bölüm A ve Bölüm B Özeti (Ebubekir)
 

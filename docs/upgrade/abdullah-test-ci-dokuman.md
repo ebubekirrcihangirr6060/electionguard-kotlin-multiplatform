@@ -9,7 +9,7 @@ Projenin tüm test katmanını (JUnit 6, Kotest 6, Coroutines Test 1.11, MockK 1
 ## Başlamadan önce
 
 - **Gereksinimler:** JDK 17 (kurulu ve `JAVA_HOME` ayarlı), güncel IntelliJ IDEA, `git`.
-- **Durum:** Tamamlandı. Bölüm A, B, C ve D birleştirildi (`final/teslim`).
+- **Durum:** Tamamlandı. Bölüm A, B, C ve D `main` dalında birleştirildi.
 - **GitHub daveti ve kurulum:**
   1. GitHub collaborator davetini kabul et (e-posta veya `github.com/notifications` üzerinden gelir).
   2. Ekip reposunu klonla:
@@ -94,6 +94,7 @@ Projenin tüm test katmanını (JUnit 6, Kotest 6, Coroutines Test 1.11, MockK 1
   - **Ne yapılacak:** Rebase sonrası ekip reposunun `main` dalına temiz bir PR aç; test özetini, CI değişikliklerini ve güncellenen dokümanları listele.
   - **Doğrulama:** GitHub PR üzerinde tüm CI check'lerinin yeşil olması
   - **Tahmini süre:** 30 dk
+  - **Durum:** PR #4 (`upgrade/part-d-tests-ci`) CI check'leri yeşil olarak `main`'e merge edildi.
 
 ## Takılırsan
 

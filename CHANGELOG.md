@@ -46,4 +46,4 @@ Summary of toolchain, dependency, test infrastructure, and CI upgrades:
 | D | Test, CI and documentation upgrade | Deprecated `Arb.single()` calls removed, redundant `!!` and `.toInt()` removed in tests |
 
 ### Verification
-`./gradlew clean build` and `./gradlew :egklib:jvmTest` were run on Java 17 on the integration branch `final/teslim` (Parts A, B, C and D combined). Result: 406 tests, 405 passed, 1 skipped, 0 failed. The `--help` option was checked for `RunCreateElectionConfig` and `RunAccumulateTally`.
+`./gradlew clean build` and `./gradlew :egklib:jvmTest` were run on Java 17 on the integrated `main` branch (Parts A, B, C and D combined). Result: 406 tests, 405 passed, 1 skipped, 0 failed. The `--help` option was checked for `RunCreateElectionConfig` and `RunAccumulateTally`.

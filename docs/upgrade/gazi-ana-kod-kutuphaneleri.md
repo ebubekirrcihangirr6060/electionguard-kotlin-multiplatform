@@ -9,7 +9,7 @@ Projedeki `egklib` modülünün ana kodunda (`commonMain` ve `jvmMain`) kullanı
 ## Başlamadan önce
 
 - **Gereksinimler:** JDK 17 (kurulu ve `JAVA_HOME` ayarlı), güncel IntelliJ IDEA, `git`.
-- **Durum:** Tamamlandı. Bölüm A, B, C ve D birleştirildi (`final/teslim`).
+- **Durum:** Tamamlandı. Bölüm A, B, C ve D `main` dalında birleştirildi.
 - **GitHub daveti ve kurulum:**
   1. GitHub collaborator davetini kabul et (e-posta veya `github.com/notifications` üzerinden gelir).
   2. Ekip reposunu klonla:
