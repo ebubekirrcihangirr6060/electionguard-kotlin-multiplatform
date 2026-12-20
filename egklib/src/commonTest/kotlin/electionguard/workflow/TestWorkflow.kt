@@ -47,7 +47,7 @@ class TestWorkflow {
 
         val group = productionGroup()
         val present = listOf(1, 2, 3) // all guardians present
-        val nguardians = present.maxOf { it }.toInt()
+        val nguardians = present.maxOf { it }
         val quorum = present.count()
 
         // delete current workingDir
@@ -120,7 +120,7 @@ class TestWorkflow {
 
         val group = productionGroup()
         val present = listOf(1, 2, 3) // all guardians present
-        val nguardians = present.maxOf { it }.toInt()
+        val nguardians = present.maxOf { it }
         val quorum = present.count()
 
         // delete current workingDir
@@ -168,7 +168,7 @@ class TestWorkflow {
 
         val group = productionGroup()
         val present = listOf(1, 2, 3) // all guardians present
-        val nguardians = present.maxOf { it }.toInt()
+        val nguardians = present.maxOf { it }
         val quorum = present.count()
 
         // delete current workingDir
@@ -244,7 +244,7 @@ class TestWorkflow {
 
         val group = productionGroup()
         val present = listOf(1, 2, 5) // 3 of 5 guardians present
-        val nguardians = present.maxOf { it }.toInt()
+        val nguardians = present.maxOf { it }
         val quorum = present.count()
 
         // key ceremony

@@ -212,7 +212,7 @@ class ShareEncryptionTestVector {
             }
         }
 
-        trustees.zip(guardianShares).map { (trustee, share) ->
+        trustees.zip(guardianShares).forEach { (trustee, share) ->
             assertEquals(share.expected_my_share, trustee.computeSecretKeyShare())
         }
     }

@@ -148,11 +148,11 @@ fun testEncryptDecryptVerify(
             val dcontest = decryptedBallot.contests.find { it.contestId == orgContest.contestId }
             assertNotNull(dcontest)
             assertNotNull(dcontest.decryptedContestData)
-            assertEquals(dcontest.decryptedContestData!!.contestData.writeIns, orgContestData.writeIns)
+            assertEquals(dcontest.decryptedContestData.contestData.writeIns, orgContestData.writeIns)
             println("   ${orgContest.contestId} writeins = ${orgContestData.writeIns}")
 
-            val status = dcontest.decryptedContestData!!.contestData.status
-            val overvotes = dcontest.decryptedContestData!!.contestData.overvotes
+            val status = dcontest.decryptedContestData.contestData.status
+            val overvotes = dcontest.decryptedContestData.contestData.overvotes
             if (debug) println(" status = $status overvotes = $overvotes")
 
             // check if selection votes match

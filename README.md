@@ -1,6 +1,6 @@
 # ElectionGuard-Kotlin-Multiplatform
 
-_last update 01/21/2024_
+_last update 12/18/2026_
 
 ElectionGuard-Kotlin-Multiplatform (EGK) is a [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html) 
 implementation of 
@@ -15,7 +15,7 @@ the JVM implementation, and will consider native and other implementations in th
 
 Library dependencies are summarized [here](dependencies.txt).
 
-Currently Java 17 is required.
+Currently Java 17, Gradle 9.9.3, and Kotlin 2.5.0 are required.
 
 *Table of contents*:
 <!-- TOC -->
@@ -28,6 +28,7 @@ Currently Java 17 is required.
   * [Verification](#verification)
   * [Test Vectors](#test-vectors)
   * [Implementation Notes](#implementation-notes)
+  * [Upgrade Notes](#upgrade-notes)
   * [Authors](#authors)
 <!-- TOC -->
 
@@ -65,6 +66,10 @@ These are JSON files that give inputs and expected outputs for the purpose of te
 ## Implementation Notes
 * [Cryptography Notes](docs/CryptographyNotes.md)
 * [Implementation Notes](docs/ImplementationNotes.md)
+
+## Upgrade Notes
+This project has been upgraded to **Kotlin 2.5.0** (K2 compiler), **Gradle 9.9.3**, **JUnit 6.1.3**, **Kotest 6.2.7**, **Kotlinx Coroutines 1.11.0**, **Kotlin Result 2.3.1**, and **MockK 1.14.13** on **Java 17**.
+For the full list of dependency and toolchain version changes, see [CHANGELOG.md](CHANGELOG.md).
 
 ## Authors
 - [John Caron](https://github.com/JohnLCaron)

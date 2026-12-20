@@ -158,7 +158,7 @@ class BallotChainingTestVector {
             val cyberBallot = encryptor.encrypt(ballot.import(), codeBaux, errs, ballotNonce)
             checkEquals(eballot, cyberBallot!!)
             if (prevCode != null) {
-                val expect = prevCode!! + configBaux0
+                val expect = prevCode + configBaux0
                 assertTrue(expect.contentEquals(codeBaux))
             }
             prevCode = cyberBallot.confirmationCode.bytes

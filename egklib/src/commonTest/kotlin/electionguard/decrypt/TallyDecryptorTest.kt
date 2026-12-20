@@ -226,7 +226,7 @@ class TallyDecryptorTest {
         val texts: MutableList<ElementModP> = mutableListOf()
         for (contest in this.contests) {
             if (isBallot && contest.contestData != null) {
-                texts.add(contest.contestData!!.c0)
+                texts.add(contest.contestData.c0)
             }
             for (selection in contest.selections) {
                 texts.add(selection.encryptedVote.pad)
@@ -241,7 +241,7 @@ class TallyDecryptorTest {
         var count = 0
         for (contest in this.contests) {
             if (isBallot && contest.contestData != null) {
-                trusteeDecryptions.addContestDataResults(contest.contestId, contest.contestData!!, results[count++])
+                trusteeDecryptions.addContestDataResults(contest.contestId, contest.contestData, results[count++])
             }
             for (selection in contest.selections) {
                 trusteeDecryptions.addDecryption(contest.contestId, selection.selectionId, selection.encryptedVote, results[count++])

@@ -88,7 +88,7 @@ fun main() {
                                         .setMaxRenderedLength(100)
                                         .showSpeed()
                                 )
-                                .map { ballots[it].encrypt(keypair, nonces[it]) }
+                                .forEach { ballots[it].encrypt(keypair, nonces[it]) }
                         }
                         val encryptionTime = encryptionTimeMs / 1000.0
 
