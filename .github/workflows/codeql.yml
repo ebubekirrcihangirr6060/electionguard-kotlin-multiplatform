@@ -48,8 +48,32 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
+    # The CodeQL Kotlin extractor refuses newer compilers: with Kotlin 2.5.0 the
+    # build aborts with "Kotlin version 2.5.0 is too recent. CodeQL currently
+    # supports versions below 2.4.30" (CodeQL 2.27.7 / codeql-action 3.39.7, the
+    # latest at the time of writing, run 50650987361). This repository has no
+    # Java sources, so there is nothing else to analyze. Until CodeQL supports the
+    # Kotlin version in gradle/libs.versions.toml, skip the analysis with a visible
+    # warning instead of failing main. It re-enables itself once the limit below is
+    # raised (update CODEQL_MAX_KOTLIN_EXCLUSIVE when CodeQL's limit changes).
+    - name: Check Kotlin version supported by CodeQL
+      id: kotlin
+      env:
+        CODEQL_MAX_KOTLIN_EXCLUSIVE: '2.4.30'
+      run: |
+        v=$(sed -n 's/^kotlin-version *= *"\([^"]*\)".*/\1/p' gradle/libs.versions.toml | head -n1)
+        if [ -z "$v" ]; then echo "::error::kotlin-version not found"; exit 1; fi
+        lowest=$(printf '%s\n%s\n' "$v" "$CODEQL_MAX_KOTLIN_EXCLUSIVE" | sort -V | head -n1)
+        if [ "$v" != "$CODEQL_MAX_KOTLIN_EXCLUSIVE" ] && [ "$lowest" = "$v" ]; then
+          echo "supported=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "supported=false" >> "$GITHUB_OUTPUT"
+          echo "::warning title=CodeQL skipped::Kotlin $v is not supported by the CodeQL Kotlin extractor (requires < $CODEQL_MAX_KOTLIN_EXCLUSIVE). Analysis skipped."
+        fi
+
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
+      if: steps.kotlin.outputs.supported == 'true'
       uses: github/codeql-action/init@v3
       with:
         languages: ${{ matrix.language }}
@@ -61,17 +85,22 @@ jobs:
         # queries: security-extended,security-and-quality
 
     - name: Setup Java JDK
+      if: steps.kotlin.outputs.supported == 'true'
       uses: actions/setup-java@v4
       with:
         distribution: 'temurin'
         java-version: '17'
 
     - name: Setup Gradle
+      if: steps.kotlin.outputs.supported == 'true'
       uses: gradle/actions/setup-gradle@v4
 
-    - run: ./gradlew assemble
+    - name: Build
+      if: steps.kotlin.outputs.supported == 'true'
+      run: ./gradlew assemble
 
     - name: Perform CodeQL Analysis
+      if: steps.kotlin.outputs.supported == 'true'
       uses: github/codeql-action/analyze@v3
       with:
         category: "/language:${{matrix.language}}"
