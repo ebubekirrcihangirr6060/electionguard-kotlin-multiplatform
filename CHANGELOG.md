@@ -17,7 +17,7 @@ Summary of toolchain, dependency, test infrastructure, and CI upgrades:
 | :--- | :--- | :--- | :--- |
 | `kotlinx-coroutines` | `1.8.0-RC2` | `1.11.0` | Core and `kotlinx-coroutines-test` |
 | `kotlinx-serialization-json` | `1.6.2` | `1.13.0` | Version catalog updated |
-| `kotlinx-datetime` | `0.5.0` | `0.8.0` | Planned in Part C (`upgrade/part-c-main-libs`) |
+| `kotlinx-datetime` | `0.5.0` | `0.8.0` | Upgraded in Part C (`upgrade/part-c-main-libs`) |
 | `kotlinx-cli` | `0.3.6` | `0.3.6` | Unchanged (latest stable) |
 | `kotlin-result` | `1.1.18` | `2.3.1` | Full API migration (`unwrap()`, `is Ok`/`is Err`, `getError()`) |
 | `kotlin-logging` | `6.0.3` | `8.0.7` | Updated in version catalog |

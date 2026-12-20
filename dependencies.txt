@@ -1,4 +1,4 @@
-12/19/2026
+12/20/2026
 
 $ ./gradlew -q :egklib:dependencies --configuration jvmRuntimeClasspath
 
@@ -27,9 +27,9 @@ jvmRuntimeClasspath - Runtime classpath of 'jvm/main'.
 |         |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0 (c)
 |         |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (c)
 |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.2.20 -> 2.5.0 (*)
-+--- org.jetbrains.kotlinx:kotlinx-datetime:0.5.0
-|    \--- org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.5.0
-|         \--- org.jetbrains.kotlin:kotlin-stdlib:1.9.21 -> 2.5.0 (*)
++--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0
+|    \--- org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0
+|         \--- org.jetbrains.kotlin:kotlin-stdlib:2.1.20 -> 2.5.0 (*)
 +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0
 |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0
 |         +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0
@@ -85,9 +85,9 @@ runtimeClasspath - Runtime classpath of 'main'.
 |    |         |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0 (c)
 |    |         |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (c)
 |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.2.20 -> 2.5.0 (*)
-|    +--- org.jetbrains.kotlinx:kotlinx-datetime:0.5.0
-|    |    \--- org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.5.0
-|    |         \--- org.jetbrains.kotlin:kotlin-stdlib:1.9.21 -> 2.5.0 (*)
+|    +--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0
+|    |    \--- org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0
+|    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.1.20 -> 2.5.0 (*)
 |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0
 |    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0
 |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0
@@ -106,7 +106,7 @@ runtimeClasspath - Runtime classpath of 'main'.
 +--- com.michael-bull.kotlin-result:kotlin-result:2.3.1 (*)
 +--- org.jetbrains.kotlinx:kotlinx-cli:0.3.6 (*)
 +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-+--- org.jetbrains.kotlinx:kotlinx-datetime:0.5.0 (*)
++--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
 +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0 (*)
 +--- io.github.oshai:kotlin-logging:8.0.7 (*)
 \--- ch.qos.logback:logback-classic:1.6.8
