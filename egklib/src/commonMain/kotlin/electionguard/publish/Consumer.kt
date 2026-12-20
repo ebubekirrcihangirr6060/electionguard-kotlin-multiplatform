@@ -57,9 +57,6 @@ fun makeConsumer(
     topDir: String,
     isJson: Boolean = true, // if not set, check if manifest.json file exists
 ): Consumer {
-    val useJson = isJson ?: topDir.endsWith(".zip") ||
-            pathExists("$topDir/${ElectionRecordJsonPaths.MANIFEST_FILE}")
-
     return ConsumerJson(topDir, group)
 }
 

@@ -3,13 +3,13 @@ package electionguard.input
 import electionguard.ballot.Manifest
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.*
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Instant
 import kotlinx.datetime.DatePeriod
-import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import kotlin.time.Duration.Companion.days
 
 private val firstNames = arrayListOf(
     "James",

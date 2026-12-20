@@ -25,11 +25,11 @@ class Nonces(seed: ElementModQ, vararg headers: Any) {
 
     override fun equals(other: Any?) =
         when (other) {
-            is Nonces -> internalSeed == other.internalSeed // TODO "dangerous array condition"
+            is Nonces -> internalSeed.contentEquals(other.internalSeed)
             else -> false
         }
 
-    override fun hashCode() = internalSeed.hashCode()
+    override fun hashCode() = internalSeed.contentHashCode()
 
     override fun toString() = "Nonces($internalSeed)"
 }
